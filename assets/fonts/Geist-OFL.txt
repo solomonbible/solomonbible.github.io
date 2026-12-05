@@ -1,0 +1,2 @@
+Geist (Geist-*.ttf) is by Vercel, under the SIL Open Font License 1.1 (https://openfontlicense.org), the same font the app uses
+(web/fonts/Geist.woff2). The full license text: https://github.com/vercel/geist-font/blob/main/OFL.txt

@@ -1,0 +1,124 @@
+/* solomonbible.com/alpha/: the alpha test's page (alpha/index.html, assets/alpha.js). The home page's night frontispiece with
+   Doré's Ezra reading the Law, the code in a glass panel on it, then three numbered steps that light up once a code opens them:
+   1 the ESV, 2 Solomon for the device picked, 3 opening it. Gold marks the step to do now; a done step turns purple with a check. */
+
+/* the frontispiece (site.css .hero), shorter here so the steps come soon */
+.ap-hero{min-height:0}
+@media(min-width:900px){.ap-hero{min-height:min(88svh,820px)}.ap-hero .hero-plate{height:min(88svh,820px);aspect-ratio:870/1100}}
+@media(max-width:899px){.ap-hero .hero-plate{aspect-ratio:16/10}.ap-hero .hero-plate img{object-position:50% 20%}.ap-hero .hero-title{padding-bottom:8px}}
+.ap-kick{font:600 14px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.ap-hero h1{font-size:clamp(40px,7vw,84px);font-size:clamp(40px,10.5cqi,84px);line-height:1;margin:0 0 22px}
+.ap-hero .lede{margin-bottom:26px}
+
+/* the code */
+.ap-ask{max-width:560px;margin:0 0 34px;padding:20px 22px 18px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(201,167,245,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ap-ask label{display:block;font:600 13px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--nightmute);margin:0 0 10px}
+.ap-row{display:flex;gap:10px;flex-wrap:wrap}
+.ap-row input{flex:1 1 230px;font:500 clamp(22px,2.4vw,27px)/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:14px 18px;border:2px solid rgba(201,167,245,.38);border-radius:14px;background:rgba(15,8,32,.62);color:var(--nightink)}
+.ap-row input::placeholder{color:var(--nightmute);opacity:.55}
+.ap-row input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,213,138,.22)}
+.ap-note{font:400 15.5px/1.5 var(--ui);color:var(--mute);margin:12px 0 0}
+.ap-ask .ap-note{color:var(--nightmute)}
+.ap-ask .ap-note.ok{color:var(--gold);font-weight:600}
+.ap-ask .ap-note.bad{color:#ffb4ab}
+.ap-note.bad{color:light-dark(#b3261e,#ffb4ab)}
+.ap-ask.opened{border-color:rgba(242,213,138,.55);box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 4px rgba(242,213,138,.12)}
+
+/* buttons: gold is the thing to do now */
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:600 19px/1.1 var(--ui);border:0;border-radius:999px;padding:17px 30px;min-height:58px;cursor:pointer;text-decoration:none;background:var(--purple);color:#fff;transition:transform .15s,box-shadow .25s,background .25s,color .25s}
+.ap-btn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ap-btn.gold{background:var(--gold);color:#2a1606;box-shadow:inset 0 0 0 1px rgba(140,95,10,.25),0 10px 28px rgba(180,130,30,.28),0 0 0 6px rgba(242,213,138,.18)}
+.ap-btn.quiet{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+.ap-btn:hover:not(:disabled){transform:translateY(-1px)}
+.ap-btn:not(.gold):not(.quiet):hover:not(:disabled){background:#4c1fa6}
+.ap-btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+.ap-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ap-hero .ap-btn:focus-visible{outline-color:var(--gold)}
+@media(max-width:520px){.ap-btn{width:100%}.ap-row .ap-btn{width:auto;flex:1 1 auto}}
+
+/* the three steps */
+.ap-main{max-width:920px;margin:0 auto;padding:clamp(44px,6vw,84px) max(var(--pad),env(safe-area-inset-right,0px)) clamp(36px,5vw,64px) max(var(--pad),env(safe-area-inset-left,0px))}
+.ap-where{font:500 17px/1.5 var(--ui);background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:16px 20px;margin:0 0 34px}
+.ap-path{list-style:none;margin:0;padding:0}
+.ap-st{--n:72px;position:relative;display:grid;grid-template-columns:var(--n) minmax(0,1fr);gap:0 clamp(16px,3vw,32px);padding-bottom:clamp(40px,5vw,60px)}
+.ap-st:last-child{padding-bottom:0}
+.ap-st::before{content:"";position:absolute;left:calc(var(--n) / 2 - 1px);top:calc(var(--n) + 8px);bottom:8px;width:2px;border-radius:2px;background:var(--rule);transition:background .6s}
+.ap-st:last-child::before{display:none}
+.ap-st.done::before{background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 30%,var(--rule)))}
+.ap-num{position:relative;width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;border:2px solid var(--rule);background:var(--bg);color:var(--mute);font:400 calc(var(--n) * .56)/1 var(--display);transition:background .45s,border-color .45s,color .45s,box-shadow .45s}
+.ap-num b{font-weight:400;margin-top:-2px}
+.ap-num svg{display:none;width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ap-st.cur .ap-num{background:var(--gold);border-color:var(--gold);color:#2a1606;box-shadow:0 0 0 8px rgba(242,213,138,.24),0 12px 30px rgba(180,130,30,.32)}
+.ap-st.done .ap-num{background:var(--purple);border-color:var(--purple);color:#fff}
+.ap-st.done .ap-num b{display:none}
+.ap-st.done .ap-num svg{display:block}
+.ap-body{padding-top:calc(var(--n) / 2 - 26px)}
+.ap-body h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px}
+.ap-sub{font:400 17px/1.5 var(--ui);color:var(--mute);margin:0 0 20px;max-width:38em}
+.ap-do{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.ap-state{font:500 16px/1.4 var(--ui)}
+.ap-state.ok{color:var(--accent);font-weight:600}
+.ap-body progress{display:block;width:100%;max-width:560px;height:10px;margin:16px 0 0;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--rule);accent-color:var(--purple)}
+.ap-body progress::-webkit-progress-bar{background:var(--rule);border-radius:99px}
+.ap-body progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+.ap-body progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
+.ap-body progress[hidden],.ap-again[hidden]{display:none}
+.ap-again{font:400 15px var(--ui);color:var(--mute);margin:10px 0 0}
+.ap-again a{color:var(--accent)}
+.ap-lock{display:none;align-items:center;gap:8px;font:500 15px var(--ui);color:var(--mute);margin:14px 0 0}
+.ap-lock::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.ap-path.locked .ap-lock{display:flex}
+.ap-path.locked .ap-st{opacity:.62}
+.ap-path.locked .ap-panel:empty{display:none}
+
+/* 2: what it's for */
+.ap-devs{border:0;margin:0;padding:0;min-width:0}
+.ap-devs legend{padding:0;margin:0 0 14px}
+.ap-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ap-dev{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px 16px;border:2px solid var(--rule);border-radius:18px;background:var(--bg);cursor:pointer;text-align:center;transition:border-color .2s,box-shadow .2s,background .2s,transform .15s}
+.ap-dev input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.ap-dev svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute);transition:color .2s}
+.ap-dev svg .fill{fill:var(--bg)}
+.ap-dev b{font:600 17px/1.2 var(--ui)}
+.ap-this{visibility:hidden;font:700 11.5px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:99px;padding:5px 9px}
+.ap-dev.here .ap-this{visibility:visible}
+.ap-dev:hover{border-color:var(--ribbon)}
+.ap-dev.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 30px rgba(61,22,136,.16);background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.ap-dev.on svg{color:var(--accent)}
+.ap-dev.on svg .fill{fill:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.ap-dev:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.ap-devs:disabled .ap-dev{cursor:default}
+.ap-devs:disabled .ap-dev:hover{border-color:var(--rule)}
+.ap-devs:disabled .ap-dev.on{border-color:var(--rule);box-shadow:none;background:var(--bg)}
+@media(max-width:560px){.ap-tiles{gap:8px}.ap-dev{padding:16px 4px 12px;border-radius:14px}.ap-dev svg{width:42px;height:42px}.ap-dev b{font-size:15px}.ap-this{font-size:10px;padding:4px 7px}}
+.ap-panel{margin-top:22px}
+.ap-panel:empty{display:none}
+.ap-meta{font:400 15px/1.5 var(--ui);color:var(--mute);margin:12px 0 0}
+.ap-elsewhere{font:400 17px/1.55 var(--ui);background:var(--soft);border:1px dashed color-mix(in srgb,var(--accent) 40%,var(--rule));border-radius:16px;padding:16px 20px;margin:0}
+.ap-elsewhere b{color:var(--accent)}
+
+/* 3: opening it */
+.ap-steps{font:400 17.5px/1.6 var(--ui);margin:6px 0 0;padding-left:1.4em;max-width:40em}
+.ap-steps li{margin:8px 0;padding-left:4px}
+.ap-steps li::marker{font-weight:700;color:var(--accent)}
+.ap-steps code{font:600 .92em var(--ui);background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+
+/* the rest, quietly */
+.ap-small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,44px);margin-top:clamp(56px,8vw,96px);padding-top:30px;border-top:1px solid var(--rule)}
+.ap-small h2{font-size:24px;margin:0 0 8px}
+.ap-small p{font:400 16px/1.55 var(--ui);color:var(--mute);margin:0}
+.ap-small a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.ap-small{grid-template-columns:1fr}}
+@media(max-width:560px){.ap-st{--n:52px;gap:0 14px}.ap-body{padding-top:0}.ap-body h2{margin-top:6px}}
+
+/* a code opens it: the steps come up one after another, and the first one's light swells once */
+@media(prefers-reduced-motion:no-preference){
+  .ap-path.lit .ap-st{animation:apIn .7s cubic-bezier(.2,.7,.2,1) both}
+  .ap-path.lit .ap-st:nth-child(2){animation-delay:.14s}
+  .ap-path.lit .ap-st:nth-child(3){animation-delay:.28s}
+  .ap-path.lit .ap-st.cur .ap-num::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 0 rgba(242,213,138,.7);animation:apRing 1.6s .4s ease-out 2}
+  .ap-st.done .ap-num svg{animation:apTick .45s ease-out both}
+  @keyframes apIn{from{opacity:.62;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes apRing{to{box-shadow:0 0 0 22px rgba(242,213,138,0)}}
+  @keyframes apTick{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solomon’s alpha test · Solomon</title>
+<meta name="description" content="Downloads for the people testing Solomon before it’s finished. Opens with the code in your invitation.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0820">
+<link rel="canonical" href="https://solomonbible.com/alpha/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/plates/ezra.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=20261204c">
+<link rel="stylesheet" href="/assets/alpha.css?v=20261205a">
+</head>
+<body class="ap">
+
+<!-- A code opens three steps: 1 the ESV, 2 Solomon for the device picked, 3 opening it (assets/alpha.js). -->
+<header class="hero ap-hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="hero-text">
+    <div class="mast">
+      <a class="brand" href="/"><img src="/assets/icon-128.png" alt="" width="40" height="40">Solomon</a>
+      <nav aria-label="Site"><a href="/">Home</a><a href="/help/">Help</a></nav>
+    </div>
+    <div class="hero-title">
+      <p class="ap-kick">Solomon’s alpha test</p>
+      <h1>Welcome. Three steps, and it’s yours.</h1>
+      <p class="lede">Thank you for trying Solomon before it’s finished. Type the code from your invitation, then follow the steps below. It takes about five minutes.</p>
+      <form id="ask" class="ap-ask" autocomplete="off" novalidate>
+        <label for="code">Your code</label>
+        <div class="ap-row">
+          <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX" aria-describedby="code-note" required>
+          <button class="ap-btn gold" type="submit">Open</button>
+        </div>
+        <p id="code-note" class="ap-note" role="status" aria-live="polite">Twelve letters and numbers, in three groups of four.</p>
+      </form>
+    </div>
+    <p class="genesis hero-foot">“So they read from the Book of the Law of God, explaining it and giving insight, so that the people could understand what was being read.”<span class="ref">Nehemiah 8:8</span></p>
+  </div>
+  <figure class="hero-plate">
+    <img src="/assets/plates/ezra.jpg" width="870" height="1100" alt="Doré’s engraving Ezra Reads the Law to the People, colored: Ezra stands on a stone platform holding up the written law, and the people gather below to listen.">
+    <figcaption>Gustave Doré, <i>Ezra Reads the Law to the People</i>, 1866, colored for Solomon</figcaption>
+  </figure>
+</header>
+
+<main class="ap-main">
+  <p id="ap-where" class="ap-where" hidden></p>
+  <ol class="ap-path locked" id="path" aria-label="Three steps">
+
+    <li class="ap-st" id="st1">
+      <span class="ap-num" aria-hidden="true"><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="ap-body">
+        <h2>Get the ESV Bible</h2>
+        <p class="ap-sub">Crossway’s English Standard Version: your own copy, for Solomon on any of your own devices. It goes into your Downloads.</p>
+        <div class="ap-do">
+          <button class="ap-btn gold" type="button" id="esv-go" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download the ESV Bible</button>
+          <span class="ap-state" id="esv-state" role="status" aria-live="polite"></span>
+        </div>
+        <progress max="1" value="0" hidden></progress>
+        <p class="ap-again" hidden></p>
+        <p class="ap-lock">Opens with your code.</p>
+      </div>
+    </li>
+
+    <li class="ap-st" id="st2">
+      <span class="ap-num" aria-hidden="true"><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="ap-body">
+        <h2>Get Solomon</h2>
+        <fieldset class="ap-devs" id="devs" disabled>
+          <legend class="ap-sub">What will you use it on?</legend>
+          <div class="ap-tiles">
+          <label class="ap-dev"><input type="radio" name="dev" value="ios">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="7" width="27" height="35" rx="3.5"/><rect x="29" y="19" width="13" height="23" rx="2.5" class="fill"/><path d="M17.5 37.5h4"/></svg>
+            <b>iPad or iPhone</b><span class="ap-this">This one</span></label>
+          <label class="ap-dev"><input type="radio" name="dev" value="mac">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="20" rx="2.5"/><path d="M4 35h40l-3 4H7z"/></svg>
+            <b>Mac</b><span class="ap-this">This one</span></label>
+          <label class="ap-dev"><input type="radio" name="dev" value="windows">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="2.5"/><path d="M24 33v6M15 40h18"/></svg>
+            <b>Windows PC</b><span class="ap-this">This one</span></label>
+          </div>
+        </fieldset>
+        <div class="ap-panel" id="dev-panel" aria-live="polite"></div>
+        <p class="ap-lock">Opens with your code.</p>
+      </div>
+    </li>
+
+    <li class="ap-st" id="st3">
+      <span class="ap-num" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="ap-body">
+        <h2>Open Solomon</h2>
+        <ol class="ap-steps" id="open-steps"><li>Pick what you’ll use it on in step 2, and the last few taps show here.</li></ol>
+      </div>
+    </li>
+  </ol>
+
+  <noscript><p class="ap-note bad">This page needs JavaScript turned on to open the downloads.</p></noscript>
+
+  <section class="ap-small" aria-label="More">
+    <div>
+      <h2>Your code is yours</h2>
+      <p>Each code is for one person: it opens one licensed copy of Crossway’s ESV, for any of your own devices. Please keep it to yourself.</p>
+    </div>
+    <div>
+      <h2>Tell us what you find</h2>
+      <p>In Solomon, <b>Report</b> at the top writes out a message in your own email app, so you can read it before you send it. Or write to <a href="mailto:support@solomonbible.com?subject=Solomon%20alpha">support@solomonbible.com</a>.</p>
+    </div>
+    <div>
+      <h2>Need a hand?</h2>
+      <p>Lost your code, or it won’t open? Write to <a href="mailto:support@solomonbible.com?subject=My%20alpha%20code">support@solomonbible.com</a> and a person will help.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><p>© 2026 Solomon. This site uses no cookies and collects nothing. Your code is checked here in your own browser and never sent anywhere.</p></div>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></footer>
+<script src="/assets/alpha.js?v=20261205a" defer></script>
+</body>
+</html>

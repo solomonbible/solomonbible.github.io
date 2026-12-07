@@ -2,7 +2,8 @@
 /* solomonbible.com/alpha/: a tester's code opens Solomon's alpha downloads, here in their own browser. /alpha-mac/ and /alpha-windows/ each hold a build scrambled with its own key, in 32 MiB pieces, and
    release.json, that key locked once for each tester's code; /alpha-mac/esv/ holds Crossway's ESV the same way. The code
    (PBKDF2-SHA-256, 600,000 rounds) unlocks the key; each piece is fetched, unscrambled (AES-256-GCM, which also proves it came
-   through whole) and the file is saved. The code is never sent anywhere.
+   through whole) and the file is saved. The code is never sent anywhere: when a code opens the page, and when a download
+   finishes, the download counter is told which, with a stand-in for the code (see tell below).
 
    The page is three steps:
      1 Get the ESV Bible: it goes into the Downloads. On an iPad or iPhone, Solomon's own Get the ESV card, "Downloaded it in
@@ -34,7 +35,22 @@
   const DEV = here === 'phone' ? 'iPhone' : 'iPad';
   const kindHere = onIOS ? 'ios' : here === 'mac' || here === 'windows' ? here : '';
 
-  const st = { open: null, dev: kindHere, esv: false, sol: false };   // open: {mac, windows, esv} the code unlocked
+  const st = { open: null, dev: kindHere, esv: false, sol: false, fp: '' };   // open: {mac, windows, esv} the code unlocked
+
+  // ---- the download counter: which code opened the page and finished which download, and nothing else. The code itself
+  // is never sent: only 16 hex of SHA-256 over its unlocked key, as slow to guess back as the lock -------------------------
+  const COUNT = 'https://counter.solomon-counter.workers.dev';
+  const told = new Set();
+  function tell(what) {
+    if (!COUNT || !st.fp || told.has(st.fp + what)) return;
+    told.add(st.fp + what);
+    try { fetch(`${COUNT}/n?h=${st.fp}&what=${what}`, { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) { /* counted or not, the download is the same */ }
+  }
+  const standIn = async bits => {
+    const pre = enc('solomon-count|'), all = new Uint8Array(pre.length + bits.byteLength);
+    all.set(pre); all.set(new Uint8Array(bits), pre.length);
+    return [...new Uint8Array(await subtle.digest('SHA-256', all))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
 
   // ---- the lock -------------------------------------------------------------------------------------------------------
   let releases = null;
@@ -45,9 +61,10 @@
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
   async function unlock(code) {
-    const base = await subtle.importKey('raw', enc(normalize(code)), 'PBKDF2', false, ['deriveKey']);
-    const [rels, key] = await Promise.all([getReleases(),
-      subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc(SALT), iterations: ITER }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])]);
+    const base = await subtle.importKey('raw', enc(normalize(code)), 'PBKDF2', false, ['deriveBits']);
+    const [rels, bits] = await Promise.all([getReleases(),
+      subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc(SALT), iterations: ITER }, base, 256)]);
+    const key = await subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
     const open = {};
     for (const rel of rels) {
       if (!rel || !rel.file) continue;
@@ -60,7 +77,7 @@
         } catch (e) { /* not this one */ }
       }
     }
-    return { open, up: rels.filter(Boolean).length };
+    return { open, up: rels.filter(Boolean).length, fp: await standIn(bits) };
   }
 
   form.addEventListener('submit', async e => {
@@ -71,11 +88,12 @@
     input.value = pretty(code);
     openBtn.disabled = true; form.setAttribute('aria-busy', 'true'); say('Checking your code…');
     try {
-      const { open, up } = await unlock(code);
+      const { open, up, fp } = await unlock(code);
       if (!up) { releases = null; say(`The downloads can’t be reached right now. Please try again in a little while, or write to ${MAIL}.`, 'bad'); return; }
       if (!Object.keys(open).length) { say(`That code didn’t open it. Check each letter against your invitation, or write to ${MAIL}.`, 'bad'); input.select(); return; }
       say('Your code opened it. Start with step 1, just below.', 'ok');
       form.classList.add('opened');
+      st.fp = fp; tell('open');
       opened(open);
     } catch (err) {
       console.error(err); releases = null;
@@ -227,6 +245,7 @@
       const url = URL.createObjectURL(new Blob(parts, { type: f.type || 'application/octet-stream' }));
       const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
       setState(root, f.os === 'esv' ? '✓ It’s in your Downloads. Now step 2.' : `✓ “${f.name}” is in your Downloads. Now step 3.`, true);
+      tell(f.os);
       bar.hidden = true;
       again.hidden = false; again.textContent = 'Nothing saved? ';
       const link = document.createElement('a'); link.href = url; link.download = f.name; link.textContent = 'Save it again';

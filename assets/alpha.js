@@ -1,6 +1,6 @@
 'use strict';
 /* solomonbible.com/alpha/: a tester's code opens Solomon's alpha downloads, here in their own browser. /alpha-mac/ and /alpha-windows/ each hold a build scrambled with its own key, in 32 MiB pieces, and
-   release.json, that key locked once for each tester's code; /alpha-mac/esv/ holds Crossway's ESV the same way. The code
+   release.json, that key locked once for each tester's code; /alpha-mac/esv/ holds Crossway's ESV the same way, and /alpha-mac/guide/ the user guide (its pictures show the ESV). The code
    (PBKDF2-SHA-256, 600,000 rounds) unlocks the key; each piece is fetched, unscrambled (AES-256-GCM, which also proves it came
    through whole) and the file is saved. The code is never sent anywhere: when a code opens the page, and when a download
    finishes, the download counter is told which, with a stand-in for the code (see tell below).
@@ -12,8 +12,8 @@
      3 Open Solomon: the last taps for what was picked in 2.
    Gold marks the step to do now; a step done turns purple with a check. */
 (() => {
-  const SALT = 'solomonbible.com/alpha', ITER = 600000, OSES = ['mac', 'windows', 'esv'];
-  const AT = { mac: '/alpha-mac/', windows: '/alpha-windows/', esv: '/alpha-mac/esv/' };
+  const SALT = 'solomonbible.com/alpha', ITER = 600000, OSES = ['mac', 'windows', 'esv', 'guide'];
+  const AT = { mac: '/alpha-mac/', windows: '/alpha-windows/', esv: '/alpha-mac/esv/', guide: '/alpha-mac/guide/' };
   const STORE = 'https://apps.apple.com/app/id6842755134';   // the App Store's Solomon, free, for iPad and iPhone
   const MAIL = 'support@solomonbible.com', PAGE = 'solomonbible.com/alpha';
   const $ = id => document.getElementById(id);
@@ -109,6 +109,7 @@
     if (first) path.classList.add('lit');
     devs.disabled = false;
     esvBtn.disabled = !open.esv;
+    $('guide').hidden = !open.guide;
     if (!open.esv) setState($('st1'), `The ESV isn’t up yet. Write to ${MAIL} and we’ll send it.`);
     if (here === 'android') { const w = $('ap-where'); w.hidden = false; w.textContent = `Solomon isn’t on Android phones yet. On a Mac, a Windows PC, an iPad or an iPhone, open ${PAGE} and type your code there.`; }
     draw();
@@ -195,6 +196,7 @@
 
   devs.addEventListener('change', e => { if (e.target.name === 'dev') { st.dev = e.target.value; draw(); } });
   esvBtn.addEventListener('click', () => st.open && st.open.esv && download(st.open.esv, $('st1'), () => { st.esv = true; draw(); }));
+  $('guide-go').addEventListener('click', () => st.open && st.open.guide && download(st.open.guide, $('guide'), () => {}));
   const setState = (root, text, ok) => { const s = root.querySelector('.ap-state'); if (s) { s.textContent = text; s.classList.toggle('ok', !!ok); } };
 
   // ---- a download: one piece, with its bytes counted as they come; tried again (from GitHub, not the browser's copy) when
@@ -244,8 +246,8 @@
       setState(root, 'Saving…');
       const url = URL.createObjectURL(new Blob(parts, { type: f.type || 'application/octet-stream' }));
       const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-      setState(root, f.os === 'esv' ? '✓ It’s in your Downloads. Now step 2.' : `✓ “${f.name}” is in your Downloads. Now step 3.`, true);
-      tell(f.os);
+      setState(root, f.os === 'esv' ? '✓ It’s in your Downloads. Now step 2.' : f.os === 'guide' ? '✓ It’s in your Downloads.' : `✓ “${f.name}” is in your Downloads. Now step 3.`, true);
+      if (f.os !== 'guide') tell(f.os);
       bar.hidden = true;
       again.hidden = false; again.textContent = 'Nothing saved? ';
       const link = document.createElement('a'); link.href = url; link.download = f.name; link.textContent = 'Save it again';

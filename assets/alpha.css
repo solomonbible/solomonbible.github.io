@@ -104,6 +104,10 @@
 .ap-steps code{font:600 .92em var(--ui);background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 
 /* the rest, quietly */
+.ap-guide{margin-top:clamp(48px,7vw,80px);padding-top:30px;border-top:1px solid var(--rule)}
+.ap-guide[hidden]{display:none}
+.ap-guide .ap-body{padding-top:0}
+.ap-guide h2{font-size:clamp(28px,3.4vw,38px)}
 .ap-small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,44px);margin-top:clamp(56px,8vw,96px);padding-top:30px;border-top:1px solid var(--rule)}
 .ap-small h2{font-size:24px;margin:0 0 8px}
 .ap-small p{font:400 16px/1.55 var(--ui);color:var(--mute);margin:0}

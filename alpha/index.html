@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/plates/ezra.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=20261204c">
-<link rel="stylesheet" href="/assets/alpha.css?v=20261205a">
+<link rel="stylesheet" href="/assets/alpha.css?v=20261208a">
 </head>
 <body class="ap">
 
-<!-- A code opens three steps: 1 the ESV, 2 Solomon for the device picked, 3 opening it (assets/alpha.js). -->
+<!-- A code opens three steps: 1 the ESV, 2 Solomon for the device picked, 3 opening it (assets/alpha.js); then the user guide. -->
 <header class="hero ap-hero">
   <div class="glow" aria-hidden="true"></div>
   <div class="rays" aria-hidden="true"></div>
@@ -98,6 +98,20 @@
     </li>
   </ol>
 
+  <section class="ap-guide" id="guide" aria-labelledby="guide-h" hidden>
+    <div class="ap-body">
+      <h2 id="guide-h">The user guide</h2>
+      <p class="ap-sub">Every part of Solomon, with pictures: a PDF of about a hundred pages to read on screen or print.</p>
+      <div class="ap-do">
+        <button class="ap-btn quiet" type="button" id="guide-go">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download the user guide</button>
+        <span class="ap-state" role="status" aria-live="polite"></span>
+      </div>
+      <progress max="1" value="0" hidden></progress>
+      <p class="ap-again" hidden></p>
+    </div>
+  </section>
+
   <noscript><p class="ap-note bad">This page needs JavaScript turned on to open the downloads.</p></noscript>
 
   <section class="ap-small" aria-label="More">
@@ -120,6 +134,6 @@
   <div><p>© 2026 Solomon. This site uses no cookies. Your code is checked here in your own browser and never sent anywhere; when a download finishes, this page tells us which one, so we know who has Solomon.</p></div>
   <nav aria-label="Footer"><a href="/">Home</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
-<script src="/assets/alpha.js?v=20261205a" defer></script>
+<script src="/assets/alpha.js?v=20261208a" defer></script>
 </body>
 </html>

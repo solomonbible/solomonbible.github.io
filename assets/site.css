@@ -266,7 +266,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .route.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .route.five::after{right:calc((100% - 88px)/5 - 12px)}
 .route .sub{display:block;font:500 13px/1.4 var(--ui);color:var(--accent);margin:2px 0 6px}
-@media(max-width:1100px){.route.five{grid-template-columns:1fr}}
+@media(max-width:1100px){.route.five{grid-template-columns:1fr}.route li>:not(.dot):not(.ray){grid-column:2}.route li>.dot{grid-column:1;grid-row:1/span 3}}
 
 /* Say: mark the passage, then see its shape (the first script) */
 .say{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
@@ -416,3 +416,19 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .w[aria-pressed=true] .num{color:#d9cff2}
 .three .win{aspect-ratio:16/10.5}
 .three .win img{height:100%;object-fit:cover;object-position:top left}
+
+/* the App Store: hero, bar, devices, close */
+.pill.store{padding:11px 24px 11px 16px;line-height:1.15;box-shadow:0 10px 30px -12px rgba(242,213,138,.55);transition:transform .15s ease,box-shadow .15s ease}
+.pill.store:hover{transform:translateY(-1px);box-shadow:0 14px 34px -12px rgba(242,213,138,.75)}
+.pill.store>span{display:flex;flex-direction:column;font-size:17px}
+.pill.store small{font:500 12.5px var(--ui);opacity:.75;letter-spacing:.01em}
+.pill.dark.store{box-shadow:0 10px 30px -14px rgba(76,29,149,.7)}
+.pill.store:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.devs .soon{opacity:.75}
+.devs small{font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:1px 6px;margin-left:2px}
+.bar-get{flex:none;font:600 14px var(--ui);text-decoration:none;color:#2a0f63;background:var(--gold);border-radius:999px;padding:7px 15px}
+.bar-get:hover{filter:brightness(1.06)}
+.plat .st{display:block;width:fit-content;margin-top:8px;font:600 14px var(--ui);color:var(--accent);text-decoration:none}
+.plat a.st:hover{text-decoration:underline}
+.plat .st.soon{color:var(--mute);font-weight:500}
+.soon-note{font:400 15px var(--ui);color:var(--mute);margin:12px 0 0}

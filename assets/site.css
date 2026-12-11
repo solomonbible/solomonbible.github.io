@@ -429,6 +429,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .devs .soon{opacity:.75}
 .devs small{font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:1px 6px;margin-left:2px}
 .plat .st{display:block;width:fit-content;margin-top:8px;font:600 14px var(--ui);color:var(--accent);text-decoration:none}
-.plat a.st:hover{text-decoration:underline}
+.plat .badge{display:block;width:fit-content;margin-top:12px}
+.plat .badge img{height:40px}
 .plat .st.soon{color:var(--mute);font-weight:500}
 .soon-note{font:400 15px var(--ui);color:var(--mute);margin:14px 0 0}

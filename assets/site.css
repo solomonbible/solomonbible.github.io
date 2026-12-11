@@ -433,3 +433,15 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .plat .badge img{height:40px}
 .plat .st.soon{color:var(--mute);font-weight:500}
 .soon-note{font:400 15px var(--ui);color:var(--mute);margin:14px 0 0}
+.mac-dl{display:inline-flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:0 20px 0 14px;border-radius:12px;border:1.5px solid rgba(244,239,255,.55);color:var(--nightink);text-decoration:none;font:600 17px/1.15 var(--ui);transition:background .15s ease,border-color .15s ease}
+.mac-dl:hover{background:rgba(244,239,255,.08);border-color:var(--nightink)}
+.mac-dl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mac-dl svg{width:26px;height:26px;flex:none}
+.mac-dl>span{display:flex;flex-direction:column}
+.mac-dl small{font:500 12px var(--ui);opacity:.75}
+.mac-dl.light{color:var(--ink);border-color:var(--rule);margin:6px 0 0 10px;height:54px;vertical-align:top}
+.mac-dl.light:hover{border-color:var(--ink);background:transparent}
+.mac-dl.small{height:40px;margin-top:12px;padding:0 14px 0 11px;border-radius:9px;font-size:15px;color:#fff;background:var(--purple);border-color:var(--purple)}
+.mac-dl.small:hover{background:#4c1d95;border-color:#4c1d95}
+.mac-dl.small svg{width:20px;height:20px}
+@media(max-width:520px){.mac-dl.light{margin-left:0}}

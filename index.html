@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Solomon: Holy Spirit first. Commentaries last.</title>
-<meta name="description" content="Solomon is a free Bible study app for ordinary believers. It teaches you to ask God first, to let the Bible explain the Bible, and to open the commentaries last. No ads, no account, nothing collected.">
+<meta name="description" content="Solomon is a free Bible study app for ordinary believers, on the iPad, iPhone, Mac and Windows. It teaches you to ask God first, to let the Bible explain the Bible, and to open the commentaries last, then helps you teach what you found. No ads, no account, nothing collected.">
 <meta name="theme-color" content="#0f0820">
 <link rel="canonical" href="https://solomonbible.com/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -12,29 +12,34 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Solomon">
 <meta property="og:title" content="Solomon: Holy Spirit first. Commentaries last.">
-<meta property="og:description" content="A free Bible study app that teaches you to ask God first, let Scripture explain Scripture, and open the commentaries last.">
+<meta property="og:description" content="A free Bible study app that teaches you to ask God first, let Scripture explain Scripture, open the commentaries last, and teach what you found.">
 <meta property="og:url" content="https://solomonbible.com/">
-<meta property="og:image" content="https://solomonbible.com/assets/shots/ipad-1.jpg">
+<meta property="og:image" content="https://solomonbible.com/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/assets/plates/creation-of-light.jpg">
-<link rel="stylesheet" href="/assets/site.css?v=20261204a">
+<link rel="stylesheet" href="/assets/site.css?v=20261211a">
 </head>
 <body>
 
-<header class="hero">
+<div class="bar" id="bar" aria-hidden="true">
+  <a class="brand" href="#top" tabindex="-1"><img src="/assets/icon-128.png" alt="" width="30" height="30">Solomon</a>
+  <nav aria-label="Sections"><a href="#order" tabindex="-1">How it works</a><a href="#say" tabindex="-1">Try it</a><a href="#teach" tabindex="-1">Teach</a><a href="#games" tabindex="-1">Games</a><a href="#library" tabindex="-1">Library</a><a href="#story" tabindex="-1">The whole story</a><a class="keep" href="/help/" tabindex="-1">Help</a></nav>
+</div>
+
+<header class="hero" id="top">
   <div class="glow" aria-hidden="true"></div>
   <div class="rays" aria-hidden="true"></div>
   <div class="hero-text">
     <div class="mast">
       <a class="brand" href="/"><img src="/assets/icon-128.png" alt="" width="40" height="40">Solomon</a>
-      <nav aria-label="Site"><a href="#order">How it works</a><a href="#story">The whole story</a><a href="#try">Try it</a><a href="/help/">Help</a></nav>
+      <nav aria-label="Site"><a href="#order">How it works</a><a href="#say">Try it</a><a href="#teach">Teach</a><a href="#library">Library</a><a href="/help/">Help</a></nav>
     </div>
     <div class="hero-title">
       <h1><span>Holy Spirit first.</span><span>Commentaries last.</span></h1>
-      <p class="lede">Solomon is a free Bible study app for ordinary believers. It teaches you to ask God first, to let the Bible explain the Bible, and to open the commentaries last.</p>
+      <p class="lede">Solomon is a free Bible study app for ordinary believers. It teaches you to ask God first, to let the Bible explain the Bible, and to open the commentaries last. Then it helps you teach what you found.</p>
       <div class="get">
-        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Coming soon to the App Store</span>
-        <span class="note">For iPad and iPhone. Free, always.</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Coming soon</span>
+        <span class="devs"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPad</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Mac</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l7-1v7h-7zM12.5 4.2l8-1.2v8.5h-8zM3.5 12.5h7v7l-7-1zM12.5 12.5h8V21l-8-1.2z"/></svg>Windows</span><span>Free, always.</span></span>
       </div>
     </div>
     <p class="genesis hero-foot">“And the Spirit of God was hovering over the surface of the waters. And God said, ‘Let there be light,’ and there was light.”<span class="ref">Genesis 1:2–3</span></p>
@@ -47,25 +52,65 @@
 
 <main>
 <section class="band" id="order"><div class="wrap">
-  <div class="split">
-    <h2>The order is the point</h2>
-    <p class="lead muted">Every guided study in Solomon runs this way. God is asked first, and the commentaries wait until you have seen the passage for yourself.</p>
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">How a study goes</span><h2>The order is the point</h2></div>
+    <p class="lead muted">Every guided study in Solomon runs this way. God is asked first, the whole passage comes next, and the commentaries wait until you’ve said what it means in your own words.</p>
   </div>
   <p class="say-light">“Open my eyes that I may see wondrous things from Your law.” <span class="ref">Psalm 119:18</span></p>
   <div class="light" aria-hidden="true"></div>
-  <ol class="route">
+  <ol class="route five">
     <li class="first"><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Pray</h3><p>Before you look, ask God to help you see. Short prayers from the Psalms.</p></li>
-    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Look</h3><p>Lay the passage out and mark what’s there: repeated words, connections, contrasts, promises.</p></li>
-    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Ask</h3><p>Your questions come from what you marked.</p></li>
-    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Let Scripture answer</h3><p>The verses around it, connected verses, then the Greek and Hebrew.</p></li>
-    <li class="last"><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Commentaries <span class="tag">last stop</span></h3><p>Test what you found against the best commentaries, from more than one tradition.</p></li>
-    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Answer and teach</h3><p>Write what you found, then turn it into a lesson for a class or your family.</p></li>
+    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Say</h3><span class="sub">What does it say?</span><p>Read the whole passage first. Mark it, then let its joining words show its shape.</p></li>
+    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Mean</h3><span class="sub">What does it mean?</span><p>A verse at a time: the Greek or Hebrew word by word, the verses that explain it, then your own words.</p></li>
+    <li class="last"><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Commentaries <span class="tag">last stop</span></h3><p>Test what you found against writers from many churches, side by side, once your words are down.</p></li>
+    <li><span class="ray" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><h3>Live and teach</h3><span class="sub">What will I do?</span><p>One thing God is asking of you, a prayer, and a lesson ready for Sunday.</p></li>
   </ol>
 </div></section>
 
+<section class="band soft" id="say" aria-labelledby="say-h"><div class="wrap">
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Try it · Say</span><h2 id="say-h">See the shape of a passage</h2></div>
+    <p class="lead muted">A study takes the whole passage first. Pick a pen and mark Romans 8:5–8, then press <b>Shape it</b>: the little joining words, <i>but</i> and <i>because</i>, set each line under the one it hangs on.</p>
+  </div>
+  <div class="say">
+    <ol class="say-steps" data-reveal>
+      <li><b>Pick a pen</b>Key word, Repeated, Contrast or Promise.</li>
+      <li><b>Tap the words</b>Repeated marks every place a word comes back.</li>
+      <li><b>Shape it</b>Each joining word shows its job, and each line moves in under the line it explains.</li>
+      <li><b>Then, a verse at a time</b>In Solomon the shape comes from the Greek or Hebrew underneath, and you can slide, break and join its lines.</li>
+    </ol>
+    <div class="desk" data-reveal>
+      <div class="desk-bar" role="toolbar" aria-label="Pens">
+        <span class="lbl">Pen</span>
+        <button type="button" class="pen key" data-pen="key" aria-pressed="true"><i></i>Key word</button>
+        <button type="button" class="pen rep" data-pen="rep" aria-pressed="false"><i></i>Repeated</button>
+        <button type="button" class="pen cmp" data-pen="cmp" aria-pressed="false"><i></i>Contrast</button>
+        <button type="button" class="pen prm" data-pen="prm" aria-pressed="false"><i></i>Promise</button>
+        <button type="button" class="shape-btn" id="shape" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M8 10h12M12 15h8M8 20h12"/></svg><span>Shape it</span></button>
+      </div>
+      <div class="pass" id="pass" aria-live="polite"></div>
+      <div class="desk-foot"><span id="say-note">Tap a word to mark it.</span><span>Romans 8:5–8 · <b>BSB</b></span></div>
+    </div>
+  </div>
+
+  <div class="mean">
+    <figure class="win" data-reveal><img src="/assets/shots/mean.jpg" width="1800" height="1190" loading="lazy" alt="Solomon’s Mean page on Romans 8:6: the verse with the Greek under each English word and how each sounds, a box for what it means in your own words, a question, and Greek word cards on the right."></figure>
+    <div data-reveal>
+      <span class="eyebrow">Mean</span>
+      <h3 class="big" style="font-size:clamp(30px,3vw,42px);line-height:1.05;margin:0 0 6px">Then, a verse at a time</h3>
+      <ul>
+        <li><b>The original, word by word</b>The Greek or Hebrew under every line, how each word sounds, and Strong’s numbers when you want them.</li>
+        <li><b>Let the Bible explain the Bible</b>Other verses that use the same words, each with who wrote it.</li>
+        <li><b>Your words before anyone else’s</b>Write what the verse means. Then the commentaries open.</li>
+        <li><b>Sunday’s slides fill in as you go</b>Everything you write becomes the lesson beside it.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
 <section class="band night story" id="story" aria-labelledby="story-h"><div class="wrap">
-  <div class="split">
-    <h2 id="story-h">The whole story, in one night sky</h2>
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">The whole story</span><h2 id="story-h">The whole story, in one night sky</h2></div>
     <p class="lead muted">From creation to new creation. The nations run through history as rivers of light, every moment of the Bible is a star, and the promise of the Messiah shines from Genesis 3:15 to the cross.</p>
   </div>
   <button class="story-poster" type="button" data-story aria-label="Open the whole story: the Bible’s story as a night sky, with the nations beside it">
@@ -77,15 +122,15 @@
   </ul>
   <p class="story-note">In Solomon it’s beside Home on every screen. Drag it, pinch or scroll to zoom, and tap any star for its story. It was drawn for Solomon after Sebastian Adams’s 1871 chart of history. Its dates follow Archbishop Ussher’s, as Adams’s did; Christians date the early chapters of Genesis in more than one way.</p>
 </div></section>
-
 <section class="band" id="try"><div class="wrap">
-  <div class="split">
-    <h2>Every word, back to the Greek</h2>
-    <p class="lead muted">This is how Read works in Solomon. Tap any word of John 1:1 to see what it means and where else the New Testament uses it.</p>
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Try it · The word card</span><h2>Every word, back to the Greek</h2></div>
+    <p class="lead muted">This is the card Read and Mean open for every word of the Bible. Tap any word of John 1:1 to see what it means and where else the New Testament uses it. Turn on <b>Sounds</b> to see how each word is said.</p>
   </div>
   <div class="try">
     <div>
       <p class="verse">“In the beginning was the Word, and the Word was with God, and the Word was God.”<span class="ref">John 1:1</span></p>
+      <div class="toggles"><button type="button" class="tg" id="tg-snd" aria-pressed="false"><i></i>Sounds</button><button type="button" class="tg" id="tg-num" aria-pressed="false"><i></i>Strong’s numbers</button></div>
       <div class="words" id="words" role="group" aria-label="John 1:1 in Greek, word by word"></div>
       <p class="hint">Greek in the order John wrote it, with each word’s English underneath.</p>
     </div>
@@ -93,9 +138,56 @@
   </div>
 </div></section>
 
+<section class="band night teach" id="teach" aria-labelledby="teach-h"><div class="wrap">
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Teach</span><h2 id="teach-h">From your study to Sunday</h2></div>
+    <p class="lead muted">What you found becomes a lesson you can teach: planned to the minute, printed for the class, or shown on the room’s screen one question at a time, with the passage drawn beside it.</p>
+  </div>
+  <figure class="screen" data-reveal><img src="/assets/shots/show.jpg" width="1800" height="1157" loading="lazy" alt="Show the class: Romans 8:1–4 laid out line by line on a dark screen, “condemnation” circled, and the question “Who is writing, and to whom?”"></figure>
+  <div class="three">
+    <div data-reveal><figure class="win"><img src="/assets/shots/teach.jpg" width="1500" height="964" loading="lazy" alt="Teach’s Plan for Romans 8:4–8, week 2 of 3: each part of the lesson with its minutes, opening in prayer, then last week’s question."></figure>
+      <h3>Planned to the minute</h3><p>Each part of the lesson with its minutes. Drag a question, add your own at its verse, and press Fit it in 30.</p></div>
+    <div data-reveal><figure class="win"><img src="/assets/shots/weeks.jpg" width="1300" height="1019" loading="lazy" alt="Teach Romans 8:1–11 over three Sundays: a ruler of verses with two cuts, and how long each week runs."></figure>
+      <h3>As many Sundays as it takes</h3><p>Tap between two verses to start a new week. Week two opens with “Last week we read …”.</p></div>
+    <div data-reveal><figure class="win"><img src="/assets/shots/slides.jpg" width="1300" height="924" loading="lazy" alt="One of Sunday’s slides shown large, made from the study as it was written."></figure>
+      <h3>Slides that write themselves</h3><p>Sunday’s slides fill in while you study. Print the lesson, save a PDF, or put it on a second screen.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="sermon" aria-labelledby="sermon-h"><div class="wrap facing2">
+  <div data-reveal>
+    <span class="eyebrow">Sermon notes</span>
+    <h2 id="sermon-h">Follow the sermon in your own Bible</h2>
+    <p class="lead muted">A Sermon tab beside Study keeps the preacher’s points in the order they were preached, with the verses turned to and your notes under each.</p>
+    <ul class="ticks">
+      <li>The passage stays in view beside your notes.</li>
+      <li>Gather sermons into a series, with the next part ready on Sunday.</li>
+      <li>After church, Home keeps your “This week I will.”</li>
+      <li>Children get a sermon page of their own.</li>
+    </ul>
+  </div>
+  <figure class="win" data-reveal><img src="/assets/shots/sermon.jpg" width="1600" height="1028" loading="lazy" alt="A sermon’s page on John 15: the passage on the left, and on the right the preacher’s three points in order, The vine and the branches, Abide, and Love one another, with notes and a verse under them."></figure>
+</div></section>
+
+<section class="band" id="read" aria-labelledby="read-h"><div class="wrap facing2 flip">
+  <div data-reveal>
+    <span class="eyebrow">Read</span>
+    <h2 id="read-h">A Bible that knows who and where</h2>
+    <p class="lead muted">Names are in color, people with a solid line and places with a dashed one, each a tap from their story. A small ◆ opens how people lived then. Bibles sit side by side, with the Greek and Hebrew under every word.</p>
+    <div class="listen" id="listen">
+      <button type="button" id="play" aria-label="Listen to Psalm 23"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <div class="lt"><b>Listen to Psalm 23</b><span>The Berean Standard Bible read aloud, a chapter at a time, as it is in Solomon.</span></div>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <audio id="ps23" preload="none" src="/audio/bsb/19/23.m4a"></audio>
+    </div>
+    <p class="psalm">“The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters.” <span class="ref">Psalm 23:1–2</span></p>
+  </div>
+  <figure class="win" data-reveal><img src="/assets/shots/marks.jpg" width="1600" height="1028" loading="lazy" alt="Read on Genesis 24: names like Abraham, Nahor and Rebekah in color, places with a dashed line, a small diamond after a verse for its customs, and a legend at the foot of the page."></figure>
+</div></section>
+
 <section class="band soft" id="readers" aria-labelledby="readers-h"><div class="wrap">
-  <div class="split">
-    <h2 id="readers-h">One Solomon for everyone who reads</h2>
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Who’s reading?</span><h2 id="readers-h">One Solomon for everyone who reads</h2></div>
     <p class="lead muted">One choice in Settings, <i>Who’s reading?</i>, sets Solomon for the reader, from a three-year-old on a grown-up’s lap to a grandmother who wants bigger letters. Each device keeps its own, so a family iPad can switch between a child and a parent.</p>
   </div>
   <div class="vw auto">
@@ -120,6 +212,21 @@
   <p class="vw-also">Each works beside dyslexia mode, dark mode and any text size, and switching never touches a study, a note or a highlight.</p>
 </div></section>
 
+<section class="band" id="games" aria-labelledby="games-h"><div class="wrap">
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Games</span><h2 id="games-h">Games for the whole family</h2></div>
+    <p class="lead muted">A Games tab in the top bar, and each reader’s view shows the games that fit them. Learn a verse by heart, put a story back in order, or pass one screen round the room on a Friday night.</p>
+  </div>
+  <div class="games">
+    <figure class="gm big" data-reveal><img src="/assets/shots/wall.jpg" width="1600" height="1028" loading="lazy" alt="The Wall by Night’s opening screen: Doré’s Nehemiah in shadow, and the title in large gold-lit letters."><figcaption><b>The Wall by Night</b>Nehemiah’s builders, with enemies hidden among them. For 4 to 10 people round one screen, ages 8 and up.</figcaption></figure>
+    <figure class="gm" data-reveal><img src="/assets/shots/memory.jpg" width="1300" height="836" loading="lazy" alt="Learn a verse by heart: verses to choose from, each with how far along you are."><figcaption><b>Learn a verse by heart</b>Four ways, in your own Bible, and it comes back when it’s due.</figcaption></figure>
+    <figure class="gm" data-reveal><img src="/assets/shots/family.jpg" width="1300" height="835" loading="lazy" alt="Family game night: who’s playing, with stand-in names and colors."><figcaption><b>Family game night</b>One iPad passed round the table, everyone taking a turn.</figcaption></figure>
+    <figure class="gm" data-reveal><img src="/assets/shots/order.jpg" width="1300" height="835" loading="lazy" alt="Story in order: pictures from a Bible story to put back in order."><figcaption><b>Story in order</b>Pictures from a Bible story, mixed up. Put them back.</figcaption></figure>
+    <figure class="gm" data-reveal><img src="/assets/shots/place.jpg" width="1300" height="835" loading="lazy" alt="Where did it happen? A verse beside an old atlas map, waiting for a tap on the place."><figcaption><b>Where did it happen?</b>Find the place on the old atlas, from the verse that names it.</figcaption></figure>
+    <figure class="gm" data-reveal><img src="/assets/shots/who.jpg" width="1100" height="725" loading="lazy" alt="Who’s who: a Doré plate and a verse, with four names to choose from."><figcaption><b>Who’s who</b>A picture and a verse. Who is it?</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="wall" id="plates" aria-labelledby="plates-h">
   <div class="split">
     <h2 id="plates-h">Every story has its picture</h2>
@@ -132,36 +239,45 @@
   </div>
   <p class="wall-note">Doré’s Bible plates are in the public domain; the color is Solomon’s. Point at a plate to see its name.</p>
 </section>
-
-<section class="band" id="see"><div class="wrap">
-  <div class="shots-head">
-    <div class="split" style="margin:0;flex:1">
-      <h2>A study desk in plain words</h2>
-      <p class="lead muted">Everything a seminary student reaches for, set out in the right order for a Sunday school teacher, a grandmother or a ten-year-old.</p>
-    </div>
-    <div class="btns"><button type="button" data-go="-1" aria-label="Previous picture">←</button><button type="button" data-go="1" aria-label="Next picture">→</button></div>
+<section class="band" id="everywhere" aria-labelledby="everywhere-h"><div class="wrap">
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">Everywhere</span><h2 id="everywhere-h">On the iPad, the iPhone, the Mac and Windows</h2></div>
+    <p class="lead muted">One Solomon on every screen you have. Its books open without the internet, and on Apple devices your notes follow you through your own iCloud.</p>
   </div>
-  <div class="reel" tabindex="0" aria-label="Pictures of Solomon on the iPad">
-    <figure><img src="/assets/shots/ipad-1.jpg" width="1600" height="1200" loading="lazy" alt="Solomon’s home screen on the iPad: a search box, today’s reading, a guided study to start, and a Doré painting of Daniel."><figcaption>Home: today’s reading, your studies, and a picture from the Bible to discover.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-2.jpg" width="1600" height="1200" loading="lazy" alt="A guided study of Psalm 23 at the step called Mark the details, with the psalm laid out line by line and kinds of details to mark."><figcaption>Study a passage in six steps: pray, look and mark, ask, and let the Bible answer.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-3.jpg" width="1600" height="1200" loading="lazy" alt="John 1 with the Greek under every English word, and a card for the Greek word logos showing its meaning and where else it is used."><figcaption>Every word, back to the Greek and Hebrew.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-4.jpg" width="1600" height="1200" loading="lazy" alt="Romans 8 beside Matthew Henry’s commentary, with a list of commentaries each labeled with its church tradition."><figcaption>Commentaries, last: test what you found against writers from many traditions.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-5.jpg" width="1600" height="1200" loading="lazy" alt="The Look it up page with cards for church history, beliefs, Bible people and prayer."><figcaption>Look it up: people, places, words, church history and beliefs.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-6.jpg" width="1600" height="1200" loading="lazy" alt="A timeline of church councils with the Council of Nicaea open beside an icon of the council."><figcaption>Two thousand years of church history: the councils, the creeds and the fathers who were there.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-7.jpg" width="1600" height="1200" loading="lazy" alt="Church families side by side: early church, Presbyterian and Reformed, and Reformed Baptist, with what each believes."><figcaption>Every voice shows its church family: early church, Reformed, Baptist, Methodist and more.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-8.jpg" width="1600" height="1200" loading="lazy" alt="The hymn Amazing Grace with the Bible verses behind its words alongside."><figcaption>Hymns and the Bible behind them: their stories, their words, and the verses they sing.</figcaption></figure>
-    <figure><img src="/assets/shots/ipad-9.jpg" width="1600" height="1200" loading="lazy" alt="The young readers’ home screen with Bible stories, people and places, songs and prayer."><figcaption>A view for every reader. Young readers get Bible stories, songs and prayer.</figcaption></figure>
+  <div class="devices">
+    <figure class="tablet" data-reveal><img src="/assets/shots/ipad.jpg" width="1400" height="1050" loading="lazy" alt="Solomon on the iPad: Home with today’s reading, your study and your sermon notes, under Doré’s plate of the prophet Jeremiah."></figure>
+    <figure class="phone" data-reveal><img src="/assets/shots/iphone.jpg" width="560" height="1217" loading="lazy" alt="Solomon on the iPhone: the whole story as a night sky, Egypt and the Exodus among the stars."></figure>
   </div>
-  <div class="rooms">
-    <div><h3>Study</h3><p>A guided study in six steps, from laying the passage out to a lesson you can teach.</p></div>
-    <div><h3>Read</h3><p>Bibles side by side, with the Greek and Hebrew under every word.</p></div>
-    <div><h3>Look it up</h3><p>People, places, Greek and Hebrew words, what the church has believed, and its history.</p></div>
-    <div><h3>Teach</h3><p>Your study as a lesson to print, or on a screen for the class, one question at a time.</p></div>
-  </div>
+  <ul class="plat">
+    <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPad</b>The whole Solomon, and the Pencil draws on Say.</li>
+    <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone</b>Read, Look it up and a short study in your pocket.</li>
+    <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Mac</b>The full study desk, with your Logos books beside it if you have them.</li>
+    <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l7-1v7h-7zM12.5 4.2l8-1.2v8.5h-8zM3.5 12.5h7v7l-7-1zM12.5 12.5h8V21l-8-1.2z"/></svg>Windows</b>The same Solomon on a PC, coming to the Microsoft Store.</li>
+  </ul>
 </div></section>
 
+
+<section class="band night" id="library" aria-labelledby="library-h"><div class="wrap">
+  <div class="split" data-reveal>
+    <div><span class="eyebrow">The library</span><h2 id="library-h">Seventy-five books, and every one shows its church family</h2></div>
+    <p class="lead muted">Bibles, commentaries, creeds, lexicons, hymnals and histories come with Solomon, free. Each wears its church family’s color, and where Christians differ the views stand side by side. Tap a spine.</p>
+  </div>
+  <div class="shelf-wrap" data-reveal>
+    <div class="shelf" id="shelf" role="group" aria-label="The books that come with Solomon"></div>
+    <div class="fams" id="fams" role="group" aria-label="Show one church family"></div>
+    <div class="book-card" id="book" aria-live="polite"></div>
+  </div>
+  <ul class="counts">
+    <li><b>75</b>books and sources that come with Solomon</li>
+    <li><b>3,590</b>of Spurgeon’s sermons, without the internet</li>
+    <li><b>12</b>creeds and confessions, from 381 to 1834</li>
+    <li><b>10</b>commentaries, from Calvin and Wesley to Spurgeon</li>
+  </ul>
+</div></section>
+
+
 <section class="band purple" id="never"><div class="wrap">
-  <div class="split">
+  <div class="split" data-reveal>
     <h2>Five promises</h2>
     <p class="lead muted">To everyone who opens Solomon. Every new feature, book and screen is checked against them.</p>
   </div>
@@ -182,7 +298,7 @@
     <p>They had the books. He was what the books were about: “These are the very words that testify about Me” (<span class="ref">John 5:39</span>).</p>
     <p>Commentaries are a help, and Solomon carries the best of them. It keeps them last, because they are never the Teacher.</p>
     <p class="sign">Holy Spirit first.<br>Commentaries last.</p>
-    <span class="pill dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Coming soon to the App Store</span>
+    <span class="pill dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Coming soon for iPad, iPhone, Mac and Windows</span>
     <p class="contact">Questions, or want to help test it? Write to <a href="mailto:support@solomonbible.com">support@solomonbible.com</a>.</p>
   </div>
 </div></section>
@@ -191,7 +307,7 @@
 <footer><div class="wrap">
   <div>
     <p>Questions? Write to <a href="mailto:support@solomonbible.com">support@solomonbible.com</a>. A person reads every message.</p>
-    <p>Scripture quotations are from the Berean Standard Bible; the whole story quotes the King James Version. Greek from Solomon’s interlinear; definitions from Strong’s and Thayer’s lexicons. Gustave Doré’s Bible plates (1866) are in the public domain; the color is Solomon’s. Story time’s pictures: <a href="https://www.openbiblestories.org">Open Bible Stories</a> © unfoldingWord (CC BY-SA 4.0), with pictures after Sweet Publishing (CC BY-SA 3.0).</p>
+    <p>Scripture quotations are from the Berean Standard Bible, and Psalm 23 is read aloud from its recording by a computer voice; the whole story quotes the King James Version. Greek from Solomon’s interlinear; definitions from Strong’s and Thayer’s lexicons. Gustave Doré’s Bible plates (1866) are in the public domain; the color is Solomon’s. Story time’s pictures: <a href="https://www.openbiblestories.org">Open Bible Stories</a> © unfoldingWord (CC BY-SA 4.0), with pictures after Sweet Publishing (CC BY-SA 3.0).</p>
     <details class="credits"><summary>Picture credits for The whole story</summary>
       <p>Its plates are Gustave Doré’s (1866), colored for Solomon, with two each by Julius Schnorr von Carolsfeld (1860) and Thomas Dalziel (1881). Its council pictures:</p>
       <ul>
@@ -221,16 +337,16 @@
   </div>
   <nav aria-label="Footer"><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
 </div></footer>
-
 <script>
 {
   /* John 1:1 from Solomon's interlinear; definitions from Strong's and Thayer's (public domain) */
   const NOTE_GOD = "In “the Word was God,” θεός has no “the” and comes before “was.” That is Greek’s way of saying what the Word is. It doesn’t mean “a god”: the Word was God, and was also “with God,” the Son beside the Father (John 1:14, 18). All things were made through him (verse 3).";
   const W = [{"g": "Ἐν", "e": "In [the]", "p": "Preposition", "s": "1722"}, {"g": "ἀρχῇ", "e": "beginning", "p": "Noun · dative singular feminine", "s": "746"}, {"g": "ἦν", "e": "was", "p": "Verb · Imperfect Active Indicative · 3rd singular", "s": "1510"}, {"g": "ὁ", "e": "the", "p": "Article · nominative singular masculine", "s": "3588"}, {"g": "Λόγος", "e": "Word", "p": "Noun · nominative singular masculine", "s": "3056"}, {"g": "καὶ", "e": "and", "p": "Conjunction", "s": "2532"}, {"g": "ὁ", "e": "the", "p": "Article · nominative singular masculine", "s": "3588"}, {"g": "Λόγος", "e": "Word", "p": "Noun · nominative singular masculine", "s": "3056"}, {"g": "ἦν", "e": "was", "p": "Verb · Imperfect Active Indicative · 3rd singular", "s": "1510"}, {"g": "πρὸς", "e": "with", "p": "Preposition", "s": "4314"}, {"g": "τὸν", "e": "-", "p": "Article · accusative singular masculine", "s": "3588"}, {"g": "Θεόν", "e": "God", "p": "Noun · accusative singular masculine", "s": "2316", "n": NOTE_GOD}, {"g": "καὶ", "e": "and", "p": "Conjunction", "s": "2532"}, {"g": "Θεὸς", "e": "God", "p": "Noun · nominative singular masculine", "s": "2316", "n": NOTE_GOD}, {"g": "ἦν", "e": "was", "p": "Verb · Imperfect Active Indicative · 3rd singular", "s": "1510"}, {"g": "ὁ", "e": "the", "p": "Article · nominative singular masculine", "s": "3588"}, {"g": "Λόγος", "e": "Word", "p": "Noun · nominative singular masculine", "s": "3056"}];
   const L = {"1722": {"lemma": "ἐν", "tr": "en", "gloss": "in/on/among", "def": "\"in,\" at, (up-)on, by, etc.", "thayer": ["in, by, with etc."], "count": null}, "746": {"lemma": "ἀρχή", "tr": "archē", "gloss": "beginning", "def": "(properly abstract) a commencement, or (concretely) chief (in various applications of order, time, place, or rank)", "thayer": ["beginning, origin", "the person or thing that commences, the first person or thing in a series, the leader", "that by which anything begins to be, the origin, the active cause"], "count": 56}, "1510": {"lemma": "εἰμί", "tr": "eimi", "gloss": "to be", "def": "I exist (used only when emphatic)", "thayer": ["to be, to exist, to happen, to be present"], "count": 2171}, "3588": {"lemma": "ὁ", "tr": "ho", "gloss": "the/this/who", "def": "the (sometimes to be supplied, at others omitted, in English idiom)", "thayer": [], "count": null}, "3056": {"lemma": "λόγος", "tr": "logos", "gloss": "word", "def": "something said (including the thought); by implication, a topic (subject of discourse), also reasoning (the mental faculty) or motive; by extension, a computation; specially, (with the article in John) the Divine Expression (i.e. Christ)", "thayer": ["of speech", "its use as respect to the MIND alone", "In John, denotes the essential Word of God, Jesus Christ, the personal wisdom and power in union with God, his minister in creation and government of the universe, the cause of all the world's life both physical and ethical, which for the procurement of man's salvation put on human nature in the person of Jesus the Messiah, the second person in the Godhead, and shone forth conspicuously from His words and deeds."], "count": 331}, "2532": {"lemma": "καί", "tr": "kai", "gloss": "and", "def": "and, also, even, so then, too, etc.; often used in connection (or composition) with other particles or small words", "thayer": ["and, also, even, indeed, but"], "count": null}, "4314": {"lemma": "πρός", "tr": "pros", "gloss": "to/with", "def": "a preposition of direction; forward to, i.e. toward (with the genitive case, the side of, i.e. pertaining to; with the dative case, by the side of, i.e. near to; usually with the accusative case, the place, time, occasion, or respect, which is the destination of the relation, i.e. whither or for which it is predicated)", "thayer": ["to the advantage of", "at, near, by", "to, towards, with, with regard to"], "count": null}, "2316": {"lemma": "θεός", "tr": "theos", "gloss": "God", "def": "a deity, especially (with G3588) the supreme Divinity; figuratively, a magistrate; by Hebraism, very", "thayer": ["a god or goddess, a general name of deities or divinities", "the Godhead, trinity", "spoken of the only and true God"], "count": 1311}};
+  const SND = ["en", "ar-KHAY", "ayn", "ho", "LO-gos", "kai", "ho", "LO-gos", "ayn", "pros", "ton", "theh-ON", "kai", "theh-OS", "ayn", "ho", "LO-gos"]; /* how each word sounds, as Solomon spells it */
   const words = document.getElementById('words'), card = document.getElementById('card');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  words.innerHTML = W.map((w, i) => `<button type="button" class="w" data-i="${i}" aria-pressed="false"><b lang="grc">${esc(w.g)}</b><small>${esc(w.e === '-' ? '·' : w.e)}</small></button>`).join('');
+  words.innerHTML = W.map((w, i) => `<button type="button" class="w" data-i="${i}" aria-pressed="false"><b lang="grc">${esc(w.g)}</b><small>${esc(w.e === '-' ? '·' : w.e)}</small><span class="snd">${esc(SND[i])}</span><small class="num">G${esc(w.s)}</small></button>`).join('');
   const show = i => {
     const w = W[i], x = L[w.s];
     words.querySelectorAll('.w').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i == i)));
@@ -250,11 +366,10 @@
   });
   show(W.findIndex(w => w.s === '3056'));
 
-  const reel = document.querySelector('.reel');
-  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-    const step = reel.querySelector('figure').getBoundingClientRect().width + 22;
-    reel.scrollBy({ left: step * Number(b.dataset.go), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
+  for (const [id, cls] of [['tg-snd', 'sounds'], ['tg-num', 'nums']]) {
+    const b = document.getElementById(id);
+    b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); words.classList.toggle(cls, on); });
+  }
 }
 </script>
 <script>
@@ -280,6 +395,114 @@
   });
   box.addEventListener('focusin', choose);
   new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) imgs.forEach(m => { m.loading = 'eager'; }); run(); }, { threshold: .35 }).observe(box);
+}
+</script>
+<script>
+/* The home page: the sticky bar, sections easing in, Say's pens and shape (Romans 8:5–8, BSB), Psalm 23 read aloud and the library's shelf. */
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the bar appears once the frontispiece has scrolled away
+  const bar = document.getElementById('bar'), hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', String(!on));
+    bar.querySelectorAll('a').forEach(a => (a.tabIndex = on ? 0 : -1));
+  }, { threshold: 0.02 }).observe(hero);
+  const links = [...bar.querySelectorAll('nav a[href^="#"]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('here', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+
+  // sections ease in as they come into view
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => rv.observe(el));
+
+  // Say: the passage in its lines; lv is how far in a line hangs once shaped, j the joining word's job
+  const LINES = [
+    { v: 5, lv: 0, t: 'Those who live according to the flesh set their minds on the things of the flesh;' },
+    { lv: 0, j: 'but · the other side', t: 'but those who live according to the Spirit set their minds on the things of the Spirit.' },
+    { v: 6, lv: 1, t: 'The mind of the flesh is death,' },
+    { lv: 1, j: 'but · the other side', t: 'but the mind of the Spirit is life and peace,' },
+    { v: 7, lv: 2, j: 'because · gives a reason', t: 'because the mind of the flesh is hostile to God:' },
+    { lv: 3, t: 'It does not submit to God’s law,' },
+    { lv: 3, j: 'nor · and not', t: 'nor can it do so.' },
+    { v: 8, lv: 1, t: 'Those controlled by the flesh cannot please God.' },
+  ];
+  const pass = document.getElementById('pass'), note = document.getElementById('say-note'), shapeBtn = document.getElementById('shape');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = w => w.toLowerCase().replace(/[^a-z’']/g, '');
+  let k = 0;
+  pass.innerHTML = LINES.map(l => `<span class="ln" style="--lv:${l.lv}">${l.v ? `<sup>${l.v}</sup>` : ''}${l.j ? `<span class="j">${esc(l.j)}</span>` : ''}${l.t.split(' ').map(w => { const m = w.match(/^(.*?[A-Za-z’']+)([^A-Za-z’']*)$/) || [w, w, '']; return `<span class="t" data-k="${k++}" data-w="${esc(norm(m[1]))}">${esc(m[1])}</span>${esc(m[2])}`; }).join(' ')}</span> `).join('');
+  const SMALL = new Set(['the', 'of', 'to', 'on', 'is', 'who', 'it', 'a', 'and', 'can', 'do', 'so', 'their', 'those', 'by', 'not', 'nor']);
+  let pen = 'key';
+  const pens = [...document.querySelectorAll('.pen')];
+  pens.forEach(b => b.addEventListener('click', () => {
+    pen = b.dataset.pen;
+    pens.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    note.textContent = { key: 'Key word: the word the passage turns on.', rep: 'Repeated: tap a word, and every place it comes back is marked.', cmp: 'Contrast: two things set against each other.', prm: 'Promise: what God gives or will do.' }[pen];
+  }));
+  const tally = () => {
+    const n = pass.querySelectorAll('.t.key,.t.cmp,.t.rep,.t.prm').length;
+    if (n) note.innerHTML = `<b>${n}</b> word${n === 1 ? '' : 's'} marked. ${shapeBtn.getAttribute('aria-pressed') === 'true' ? 'Each line now hangs on the one it explains.' : 'Now press Shape it.'}`;
+  };
+  pass.addEventListener('click', e => {
+    const t = e.target.closest('.t'); if (!t) return;
+    const on = !t.classList.contains(pen);
+    if (pen === 'rep') {
+      const w = t.dataset.w; if (SMALL.has(w)) { note.textContent = 'Little words like that come back everywhere. Try flesh, or Spirit.'; return; }
+      pass.querySelectorAll(`.t[data-w="${CSS.escape(w)}"]`).forEach(x => { x.classList.toggle('rep', on); });
+    } else { t.classList.remove('key', 'cmp', 'prm'); if (on) t.classList.add(pen); }
+    tally();
+  });
+  const shape = () => {
+    const on = shapeBtn.getAttribute('aria-pressed') !== 'true';
+    const go = () => { pass.classList.toggle('shaped', on); shapeBtn.setAttribute('aria-pressed', String(on)); shapeBtn.querySelector('span').textContent = on ? 'As it reads' : 'Shape it'; tally(); if (!pass.querySelector('.t.key,.t.cmp,.t.rep,.t.prm')) note.textContent = on ? 'But, because and nor show each line’s job.' : 'Tap a word to mark it.'; };
+    if (document.startViewTransition && !still) {
+      pass.querySelectorAll('.ln').forEach((l, i) => (l.style.viewTransitionName = 'ln' + i));
+      document.startViewTransition(go).finished.then(() => pass.querySelectorAll('.ln').forEach(l => (l.style.viewTransitionName = '')));
+    } else go();
+  };
+  shapeBtn.addEventListener('click', shape);
+
+  // Psalm 23, read aloud from this site
+  const box = document.getElementById('listen'), play = document.getElementById('play'), au = document.getElementById('ps23');
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  const state = on => { box.classList.toggle('on', on); play.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? 'Pause Psalm 23' : 'Listen to Psalm 23'); };
+  play.addEventListener('click', () => (au.paused ? au.play() : au.pause()));
+  au.addEventListener('play', () => state(true));
+  au.addEventListener('pause', () => state(false));
+  au.addEventListener('ended', () => state(false));
+
+  // the library: a spine for each book, in its church family's color
+  const LIB = [{"s":"KJV","t":"King James Version","by":"Translators for King James I","w":"1611","y":1611,"g":"Bibles","what":"The Bible most English-speaking Christians read for three hundred years.","f":"ang","lic":"pd"},{"s":"ASV","t":"American Standard Version","by":"American revisers","w":"1901","y":1901,"g":"Bibles","what":"A careful, word-for-word revision of the King James.","f":"sch","lic":"pd"},{"s":"WEB","t":"World English Bible","by":"Volunteer translators","w":"2000","y":2000,"g":"Bibles","what":"A modern update of the American Standard Version, given to the public domain.","f":"sch","lic":"pd"},{"s":"BSB","t":"Berean Standard Bible","by":"The Berean Bible translators","w":"2016","y":2016,"g":"Bibles","what":"A plain modern translation given to the public domain, with tables that line it up with the Greek and Hebrew.","f":"evg","lic":"pd"},{"s":"NET","t":"NET Bible","by":"Biblical Studies Press","w":"2005","y":2005,"g":"Bibles","what":"A modern translation. Solomon has its text, not its notes.","f":"evg","lic":"ok"},{"s":"Brenton","t":"Brenton’s English Septuagint","by":"Sir Lancelot Brenton","w":"1844","y":1844,"g":"Bibles","what":"The Greek Old Testament the apostles often quoted, put into English.","f":"ang","lic":"pd"},{"s":"Swete","t":"Swete’s Greek Old Testament","by":"Henry Barclay Swete","w":"1887–1894","y":1887,"g":"Bibles","what":"The Septuagint in Greek, its words tagged by the University of Pennsylvania’s CATSS.","f":"","lic":"cc"},{"s":"Greek dictionary","t":"UBS Dictionary of New Testament Greek","by":"United Bible Societies","w":"2023","y":2023,"g":"Greek and Hebrew","what":"What each Greek word means, sorted by the things it talks about (from Louw and Nida).","f":"sch","lic":"cc"},{"s":"Abbott-Smith","t":"Abbott-Smith’s Manual Greek Lexicon","by":"George Abbott-Smith","w":"1922","y":1922,"g":"Greek and Hebrew","what":"A compact lexicon of the New Testament’s Greek.","f":"ang","lic":"pd"},{"s":"LSJ","t":"Liddell, Scott and Jones’s Greek-English Lexicon","by":"Liddell, Scott and Jones","w":"1940","y":1940,"g":"Greek and Hebrew","what":"The great dictionary of all ancient Greek, Homer to the church fathers.","f":"sch","lic":"pd"},{"s":"Thayer","t":"Thayer’s Greek Definitions","by":"Joseph Henry Thayer","w":"1889","y":1889,"g":"Greek and Hebrew","what":"An outline of each Greek word’s meanings, from Thayer’s lexicon.","f":"sch","lic":"pd"},{"s":"Strong’s","t":"Strong’s Hebrew and Greek Dictionaries","by":"James Strong","w":"1890","y":1890,"g":"Greek and Hebrew","what":"The numbered word lists behind most interlinears: a short meaning and how the KJV renders each word.","f":"","lic":"pd"},{"s":"Hebrew dictionary","t":"UBS Dictionary of Biblical Hebrew","by":"United Bible Societies","w":"our day","y":2020,"g":"Greek and Hebrew","what":"What each Hebrew word means, sorted by the things it talks about.","f":"sch","lic":"cc"},{"s":"BDB","t":"Brown-Driver-Briggs Hebrew Lexicon","by":"Brown, Driver and Briggs","w":"1906","y":1906,"g":"Greek and Hebrew","what":"The standard lexicon of the Old Testament’s Hebrew.","f":"sch","lic":"pd"},{"s":"Gesenius","t":"Gesenius’s Hebrew and Chaldee Lexicon","by":"Wilhelm Gesenius, tr. Samuel Tregelles","w":"1857","y":1857,"g":"Greek and Hebrew","what":"The older Hebrew lexicon, still loved for its notes.","f":"sch","lic":"pd"},{"s":"MACULA","t":"MACULA Greek and Hebrew","by":"Biblica and Clear Bible","w":"our day","y":2022,"g":"Greek and Hebrew","what":"Every Greek and Hebrew word of the Bible, parsed and lined up: what the interlinears stand on.","f":"","lic":"cc"},{"s":"Hebrew copies","t":"STEPBible’s Old Testament copy differences","by":"Tyndale House, Cambridge","w":"our day","y":2020,"g":"Greek and Hebrew","what":"Where the Hebrew is written one way and read aloud another, and words other copies keep that the Leningrad codex lost.","f":"","lic":"cc"},{"s":"M. Henry","t":"Matthew Henry’s Commentary","by":"Matthew Henry","w":"1706–1721","y":1710,"g":"Commentaries","what":"Warm, practical notes on the whole Bible, written for families.","f":"ref","lic":"pd"},{"s":"Calvin","t":"Calvin’s Commentaries","by":"John Calvin","w":"1540s–1560s","y":1555,"g":"Commentaries","what":"The Reformer’s verse-by-verse notes on most of the Bible.","f":"ref","lic":"pd"},{"s":"Gill","t":"Gill’s Exposition of the Entire Bible","by":"John Gill","w":"1746–1763","y":1750,"g":"Commentaries","what":"A full, learned commentary on every verse.","f":"rb","lic":"pd"},{"s":"Wesley","t":"Wesley’s Explanatory Notes","by":"John Wesley","w":"1755–1766","y":1760,"g":"Commentaries","what":"Short, clear notes by the founder of Methodism.","f":"arm","lic":"pd"},{"s":"Freeman","t":"Freeman’s Handbook of Bible Manners and Customs","by":"James M. Freeman","w":"1874","y":1874,"g":"Topics and dictionaries","what":"Short notes on the customs behind the verses: home, food, dress, farming, weddings, trades and travel. They open beside the verse in Read, and in Look it up › People, places & customs.","f":"arm","lic":"pd"},{"s":"Tyndale","t":"Tyndale Open Study Notes on Customs and Daily Life","by":"Tyndale House","w":"2022","y":2022,"g":"Topics and dictionaries","what":"A study Bible’s short notes on the customs behind the verses, those whose Bible words stand in the older translations too. They open beside the verse in Read, and in Look it up › People, places & customs.","f":"evg","lic":"cc"},{"s":"Barnes","t":"Barnes’ Notes on the Bible","by":"Albert Barnes","w":"1832–1872","y":1850,"g":"Commentaries","what":"Notes written for Sunday school teachers, plain and thorough.","f":"ref","lic":"pd"},{"s":"Spurgeon","t":"Spurgeon’s Treasury of David","by":"Charles Spurgeon","w":"1869–1885","y":1877,"g":"Commentaries","what":"The Psalms, one by one, by the prince of preachers.","f":"rb","lic":"pd"},{"s":"JFB","t":"Jamieson, Fausset and Brown’s Commentary","by":"Jamieson, Fausset and Brown","w":"1871","y":1871,"g":"Commentaries","what":"A compact commentary on the whole Bible.","f":"ref","lic":"pd"},{"s":"Vincent","t":"Vincent’s Word Studies in the New Testament","by":"Marvin R. Vincent","w":"1887–1900","y":1893,"g":"Commentaries","what":"The New Testament’s Greek words, explained for English readers.","f":"ref","lic":"pd"},{"s":"Robertson","t":"Robertson’s Word Pictures in the New Testament","by":"A. T. Robertson","w":"1930–1933","y":1931,"g":"Commentaries","what":"Six volumes on the pictures inside the New Testament’s Greek words.","f":"bap","lic":"pd"},{"s":"Trench","t":"Trench, Synonyms of the New Testament","by":"Richard Chenevix Trench","w":"1854–1880","y":1880,"g":"Word studies","what":"How Greek words that look alike differ.","f":"ang","lic":"pd"},{"s":"Girdlestone","t":"Girdlestone, Synonyms of the Old Testament","by":"Robert Baker Girdlestone","w":"1897","y":1897,"g":"Word studies","what":"How Hebrew words that look alike differ.","f":"ang","lic":"pd"},{"s":"Dana & Mantey","t":"Dana and Mantey, Greek Conjunctions and Particles","by":"H. E. Dana and Julius R. Mantey","w":"1927","y":1927,"g":"Word studies","what":"What the small Greek words do: for, therefore, but, so that.","f":"bap","lic":"pd"},{"s":"Gesenius Gr.","t":"Gesenius’ Hebrew Grammar","by":"Gesenius, Kautzsch and Cowley","w":"1910","y":1910,"g":"Word studies","what":"The standard grammar of Biblical Hebrew.","f":"sch","lic":"pd"},{"s":"Nicene","t":"The Apostles’, Nicene, Chalcedonian and Athanasian creeds","by":"The early church","w":"100s–500s","y":381,"g":"Creeds and confessions","what":"What nearly every church still confesses.","f":"early","lic":"pd"},{"s":"Orange","t":"The Council of Orange","by":"A council in Gaul","w":"529","y":529,"g":"Creeds and confessions","what":"The early church on grace and the will.","f":"early","lic":"pd"},{"s":"Tetrapolitan","t":"The Tetrapolitan Confession","by":"Four German cities","w":"1530","y":1530,"g":"Creeds and confessions","what":"An early Reformed confession, from four cities of the Empire.","f":"ref","lic":"pd"},{"s":"Belgic · Dort","t":"The Belgic Confession and the Canons of Dort","by":"Guido de Brès; the Synod of Dort","w":"1561, 1619","y":1561,"g":"Creeds and confessions","what":"The Dutch Reformed churches’ confession, and the synod’s answer to the Remonstrance.","f":"ref","lic":"pd"},{"s":"Heidelberg","t":"The Heidelberg Catechism","by":"Ursinus and Olevianus","w":"1563","y":1563,"g":"Creeds and confessions","what":"129 questions and answers, beginning “What is your only comfort in life and in death?”","f":"ref","lic":"pd"},{"s":"Helvetic","t":"The Second Helvetic and First Basel confessions","by":"Myconius; Heinrich Bullinger","w":"1534, 1566","y":1566,"g":"Creeds and confessions","what":"The Swiss Reformed churches’ confessions.","f":"ref","lic":"pd"},{"s":"Remonstrance","t":"The Remonstrance","by":"The followers of Jacobus Arminius","w":"1610","y":1610,"g":"Creeds and confessions","what":"Five articles of the Arminian view of grace.","f":"arm","lic":"pd"},{"s":"Westminster","t":"The Westminster Confession and catechisms","by":"The Westminster Assembly","w":"1646–1647","y":1646,"g":"Creeds and confessions","what":"The Presbyterian confession, with its Larger and Shorter Catechisms.","f":"ref","lic":"pd"},{"s":"1689","t":"The 1689 London Baptist Confession and catechisms","by":"Particular Baptists of London","w":"1689","y":1689,"g":"Creeds and confessions","what":"The Reformed Baptist confession, with Keach’s and Spurgeon’s catechisms.","f":"rb","lic":"pd"},{"s":"Methodist","t":"The Methodist Articles of Religion","by":"John Wesley","w":"1784","y":1784,"g":"Creeds and confessions","what":"Wesley’s articles for the American Methodists (24, and a 25th they added).","f":"arm","lic":"pd"},{"s":"New Hampshire","t":"The New Hampshire Confession and the Abstract of Principles","by":"New Hampshire Baptists; Southern Baptist Seminary","w":"1833, 1858","y":1833,"g":"Creeds and confessions","what":"Two Baptist confessions many churches still use.","f":"bap","lic":"pd"},{"s":"Free Will","t":"The Free Will Baptist Confession","by":"Free Will Baptists","w":"1834","y":1834,"g":"Creeds and confessions","what":"Baptists who hold the Arminian view of grace.","f":"arm","lic":"pd"},{"s":"Fathers","t":"The church fathers, by verse","by":"Early Christian writers","w":"100s–700s","y":300,"g":"The early church","what":"What the first Christians wrote on each verse, the doubtful ones marked.","f":"early","lic":"pd"},{"s":"Catena","t":"The Catena Aurea","by":"Thomas Aquinas","w":"1260s","y":1265,"g":"The early church","what":"The Gospels verse by verse, in a chain of the fathers’ words.","f":"early","lic":"pd"},{"s":"Josephus","t":"Josephus","by":"Flavius Josephus","w":"about AD 93","y":93,"g":"The early church","what":"The Jewish historian of the apostles’ century.","f":"sch","lic":"pd"},{"s":"Watts","t":"Isaac Watts’s Psalms and Hymns","by":"Isaac Watts","w":"1707, 1719","y":1713,"g":"Devotions","what":"The hymns that began English hymn singing.","f":"dis","lic":"pd"},{"s":"Olney","t":"Olney Hymns","by":"John Newton and William Cowper","w":"1779","y":1779,"g":"Devotions","what":"The hymn book where “Amazing Grace” first appeared.","f":"ang","lic":"pd"},{"s":"Hymn Book","t":"The Christian Hymn Book","by":"Begun by Alexander Campbell","w":"1865","y":1865,"g":"Devotions","what":"The Restoration Movement’s hymn book.","f":"res","lic":"pd"},{"s":"Open Hymnal","t":"The Open Hymnal","by":"Brian J. Dumont and others","w":"2005–2014","y":2010,"g":"Devotions","what":"Old hymns, typed out and checked, words only.","f":"","lic":"pd"},{"s":"Clarke","t":"Clarke’s Scripture Promises","by":"Samuel Clarke","w":"1720","y":1720,"g":"Devotions","what":"God’s promises in the Bible, under their headings.","f":"dis","lic":"pd"},{"s":"Cowman","t":"Streams in the Desert","by":"Lettie B. Cowman","w":"1925","y":1925,"g":"Devotions","what":"A reading for every day of the year. Solomon has only each day’s verse, beside Spurgeon’s Faith’s Check Book in God’s promises.","f":"arm","lic":"pd"},{"s":"Spurgeon","t":"Spurgeon’s sermons","by":"Charles Spurgeon","w":"1855–1917","y":1873,"g":"Devotions","what":"All of his sermons, about 3,500, in 63 volumes. They come with Solomon and open without the internet.","f":"rb","lic":"ok"},{"s":"Pink","t":"A. W. Pink’s early books","by":"Arthur W. Pink","w":"1917–1922","y":1920,"g":"Commentaries","what":"The Divine Inspiration of the Bible, Gleanings in Genesis, Why Four Gospels? and The Redeemer’s Return","f":"rb","lic":"pd"},{"s":"Spurgeon","t":"Spurgeon’s books","by":"Charles Spurgeon","w":"1857–1923","y":1880,"g":"Devotions","what":"Nineteen of his books: All of Grace, Faith’s Check Book, his commentary on Matthew, The Golden Alphabet, Farm Sermons, his communion addresses, his prayers and letters, and more.","f":"rb","lic":"ok"},{"s":"M’Cheyne","t":"M’Cheyne’s Bible Reading Calendar","by":"Robert Murray M’Cheyne","w":"1842","y":1842,"g":"Devotions","what":"The whole Bible in a year, four chapters a day: the Old Testament once, the New Testament and the Psalms twice.","f":"ref","lic":"cc"},{"s":"Horner","t":"Grant Horner’s Bible-Reading System","by":"Grant Horner","w":"the mid-1990s","y":1995,"g":"Devotions","what":"Ten chapters a day from ten lists, each going round at its own pace: Proverbs every month, the Gospels four times a year.","f":"evg","lic":"ok"},{"s":"Nave","t":"Nave’s Topical Bible","by":"Orville J. Nave","w":"1896","y":1896,"g":"Topics and dictionaries","what":"Topics from Abstinence to Zuzim, each with its verses.","f":"arm","lic":"pd"},{"s":"Torrey","t":"Torrey’s New Topical Textbook","by":"R. A. Torrey","w":"1897","y":1897,"g":"Topics and dictionaries","what":"Topics with their verses, by the evangelist.","f":"evg","lic":"pd"},{"s":"Easton","t":"Easton’s Bible Dictionary","by":"M. G. Easton","w":"1897","y":1897,"g":"Topics and dictionaries","what":"The people, places and things of the Bible.","f":"ref","lic":"pd"},{"s":"Smith","t":"Smith’s Bible Dictionary","by":"William Smith, ed. Peloubet","w":"1884","y":1884,"g":"Topics and dictionaries","what":"A fuller dictionary of the Bible’s people, places and things.","f":"ang","lic":"pd"},{"s":"Temple","t":"Edersheim’s The Temple: Its Ministry and Services","by":"Alfred Edersheim","w":"1874","y":1874,"g":"Topics and dictionaries","what":"The Temple in Christ’s day: its priests, sacrifices, Sabbath and feasts.","f":"ang","lic":"pd"},{"s":"Sketches","t":"Edersheim’s Sketches of Jewish Social Life","by":"Alfred Edersheim","w":"1876","y":1876,"g":"Topics and dictionaries","what":"Everyday life in the land in Christ’s day: homes, children, trades, the synagogue.","f":"ang","lic":"pd"},{"s":"Treasury","t":"The Treasury of Scripture Knowledge","by":"Compiled for Samuel Bagster from Canne, Browne, Blayney and Scott","w":"1830s","y":1835,"g":"Topics and dictionaries","what":"The great list of connected verses, verse by verse.","f":"","lic":"pd"},{"s":"Parallels","t":"UBS Parallel Passage Database","by":"United Bible Societies","w":"2023","y":2023,"g":"Topics and dictionaries","what":"Where the Bible tells the same thing twice, and where the New Testament quotes the Old.","f":"sch","lic":"cc"},{"s":"Doré","t":"Gustave Doré’s Bible engravings","by":"Gustave Doré","w":"1866","y":1866,"g":"Pictures and places","what":"The engravings you see across Solomon, like John on Patmos beside this, hand-colored for Solomon, four of them cut to leave out nudity (How it looks can show them in black and white).","f":"","lic":"pd"},{"s":"Engravings","t":"Four Bible scenes by other engravers of Doré’s century","by":"Julius Schnorr von Carolsfeld and Thomas Dalziel","w":"1860–1881","y":1860,"g":"Pictures and places","what":"Where Doré’s plate showed nudity: the creation of Eve and Adam and Eve leaving Eden (Schnorr’s Die Bibel in Bildern, 1860), the world destroyed by water and the ark on the flood (Dalziels’ Bible Gallery, 1881). Four of Doré’s own plates are shown cut to the part without it.","f":"","lic":"pd"},{"s":"Van-Lennep","t":"Henry J. Van-Lennep’s Bible Lands","by":"Henry J. Van-Lennep","w":"1875","y":1875,"g":"Pictures and places","what":"Engravings of the customs he saw in Turkey and Syria, the hand-mill, the threshing-floor, the shepherd’s flute, each at the note on that custom in Freeman’s Handbook or the Tyndale notes, colored by Solomon like Doré’s plates.","f":"dis","lic":"pd"},{"s":"Young readers","t":"Young readers’ pictures in Doré’s style","by":"Gustave Doré, James Tissot, Jan Saenredam, G. F. Watts, the Dalziel brothers and Jan Luyken","w":"1604–1900","y":1866,"g":"Pictures and places","what":"The seven pictures in Young readers where Doré’s own engraving wasn’t right for a child: Noah’s ark, David and Goliath, Adam, Eve, Noah, Joshua and Zacchaeus.","f":"","lic":"cc"},{"s":"Adams","t":"Adams’s chart of history","by":"Sebastian C. Adams","w":"1871–1881","y":1881,"g":"Pictures and places","what":"A hand-colored chart, about 23 feet long, of the Bible’s story beside the nations’, from Adam to 1881. The whole story is drawn after it, as a night sky; its Bible dates are Ussher’s, as Adams’s were.","f":"","lic":"pd"},{"s":"Places","t":"OpenBible.info Bible Geocoding","by":"OpenBible.info","w":"our day","y":2021,"g":"Pictures and places","what":"Where each place in the Bible was, and how sure scholars are.","f":"","lic":"cc"},{"s":"Theographic","t":"Theographic Bible Metadata","by":"Robert Rouse","w":"our day","y":2019,"g":"Pictures and places","what":"When the Bible’s people lived, and how they’re related.","f":"","lic":"cc"},{"s":"Stories","t":"Open Bible Stories","by":"unfoldingWord; pictures by Sweet Publishing, remade in color by Solomon","w":"2023","y":2023,"g":"Pictures and places","what":"Fifty Bible stories with pictures, for young readers.","f":"evg","lic":"cc"},{"s":"GotQuestions","t":"GotQuestions.org","by":"Got Questions Ministries","w":"since 2002","y":2002,"g":"Questions","what":"Short answers to the questions people ask about the Bible.","f":"evg","lic":"ok"}], FAM = {"ang":["Anglican","#8e3b75","#d58bc0"],"sch":["Scholars","#5b6b80","#a3b1c4"],"evg":["Evangelical","#0a8fb0","#4fd3ec"],"ref":["Presbyterian & Reformed","#2c3f9e","#8fa2ff"],"rb":["Reformed Baptist","#0e9488","#3cc9b8"],"arm":["Methodist & Arminian","#e0661a","#ff9a4d"],"bap":["Baptist","#12a36b","#3fd59b"],"early":["Early church","#b58a00","#e3b93a"],"dis":["English Dissenters","#b4234b","#ff7f9c"],"res":["Restoration Movement","#6a2bd0","#b18cff"]};
+  const NONE = ['No church family', '#6b6480', '#a49cba'];
+  const famOf = b => FAM[b.f] || NONE;
+  const inkOn = hex => { const n = parseInt(hex.slice(1), 16), l = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.32 ? '#17121f' : '#fff'; };
+  const H = { Bibles: 216, 'Greek and Hebrew': 200, Commentaries: 222, 'Topics and dictionaries': 206, 'Word studies': 184, 'Creeds and confessions': 170, 'The early church': 210, Devotions: 190, 'Pictures and places': 196, Questions: 176 };
+  const shelf = document.getElementById('shelf'), fams = document.getElementById('fams'), card = document.getElementById('book');
+  const order = LIB.map((b, i) => ({ ...b, i })).sort((a, z) => a.y - z.y);
+  shelf.innerHTML = order.map(b => { const c = famOf(b)[1]; return `<button type="button" class="spine" data-i="${b.i}" aria-pressed="false" style="--c:${c};--ink2:${inkOn(c)};--sh:${H[b.g] || 196}px;--sw:${Math.max(26, Math.min(40, 18 + b.s.length * 1.6))}px" aria-label="${esc(b.t)}, ${esc(b.w)}"><span>${esc(b.s)}</span></button>`; }).join('');
+  const counts = {}; LIB.forEach(b => { counts[b.f || ''] = (counts[b.f || ''] || 0) + 1; });
+  fams.innerHTML = Object.entries(FAM).sort((a, z) => (counts[z[0]] || 0) - (counts[a[0]] || 0)).map(([id, f]) => `<button type="button" class="fam" data-f="${id}" aria-pressed="false" style="--c:${f[1]}"><i></i>${esc(f[0])} <small>${counts[id] || 0}</small></button>`).join('');
+  const show = i => {
+    const b = LIB[i], f = famOf(b);
+    shelf.querySelectorAll('.spine').forEach(s => s.setAttribute('aria-pressed', String(+s.dataset.i === i)));
+    const what = b.what.replace(/, like John on Patmos beside this,/, '');
+    card.innerHTML = `<span class="yr">${esc(String(b.w).replace(/^(\d{4}).*$/, '$1'))}</span><h3>${esc(b.t)}</h3><p class="by">${esc(b.by || '')}</p><p class="what"><span class="chip" style="--c:${f[1]};--ink2:${inkOn(f[1])}">${esc(f[0])}</span>${esc(what)}</p>`;
+  };
+  shelf.addEventListener('click', e => { const s = e.target.closest('.spine'); if (s) show(+s.dataset.i); });
+  fams.addEventListener('click', e => {
+    const b = e.target.closest('.fam'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    fams.querySelectorAll('.fam').forEach(x => x.setAttribute('aria-pressed', String(on && x === b)));
+    shelf.classList.toggle('dim', on);
+    shelf.querySelectorAll('.spine').forEach(s => s.classList.toggle('lit', on && LIB[+s.dataset.i].f === b.dataset.f));
+    if (on) { const first = shelf.querySelector('.spine.lit'); if (first) { show(+first.dataset.i); first.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }); } }
+  });
+  show(LIB.findIndex(b => b.s === 'M. Henry'));
 }
 </script>
 <script src="/assets/story/site.js" defer></script>

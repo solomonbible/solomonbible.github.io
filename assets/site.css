@@ -445,3 +445,12 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .mac-dl.small:hover{background:#4c1d95;border-color:#4c1d95}
 .mac-dl.small svg{width:20px;height:20px}
 @media(max-width:520px){.mac-dl.light{margin-left:0}}
+.bibles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:34px}
+.bshelf{border:1px solid rgba(201,167,245,.28);border-radius:18px;padding:26px 28px 18px;background:rgba(255,255,255,.03)}
+.bshelf h3{margin:0 0 6px;font:400 26px/1.15 var(--display);color:var(--gold)}
+.bshelf .cap{margin:0 0 16px;font-size:15px;line-height:1.5}
+.bshelf ul{list-style:none;margin:0;padding:0}
+.bshelf li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(201,167,245,.16);font-size:16px;line-height:1.4}
+.bshelf li b{flex:none;min-width:58px;font:700 15px var(--ui);letter-spacing:.04em;color:var(--nightink)}
+.bticks{margin-top:28px}
+@media(max-width:800px){.bibles{grid-template-columns:1fr}}

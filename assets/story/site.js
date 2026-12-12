@@ -14,7 +14,7 @@
   let loading = null, opener = null;
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   // story.js first: the night version builds on its WS
-  const load = () => loading || (loading = script('/assets/story/story.js?v=27055cd3').then(() => script('/assets/story/story-night.js?v=27055cd3')).catch(e => { loading = null; throw e; }));
+  const load = () => loading || (loading = script('/assets/story/story.js?v=a1e11044').then(() => script('/assets/story/story-night.js?v=a1e11044')).catch(e => { loading = null; throw e; }));
   const ON_SITE = { wsn: '#auto,[data-read],[data-enter],.refs{display:none!important}' };
 
   function fit() {

@@ -1005,7 +1005,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       const el = $('title');
       let h;
       if (!f)
-        h = `<div class="era">Creation to new creation</div><h2>The whole story</h2><div class="when">Four thousand years, one promise</div><blockquote>That in the dispensation of the fulness of times he might gather together in one all things in Christ.<cite>Ephesians 1:10</cite></blockquote><div><button class="rd" type="button" data-enter>Go into Solomon ›</button></div>`;
+        h = `<div class="era">Creation to new creation</div><h2>The whole story</h2><div class="when">Every age, one promise</div><blockquote>But when the fulness of the time was come, God sent forth his Son.<cite>Galatians 4:4</cite></blockquote><div><button class="rd" type="button" data-enter>Go into Solomon ›</button></div>`;
       else if (f.kind === 'council')
         h = `<div class="era">${esc(ERA(f.y))}</div><h2>${esc(f.name)}</h2><div class="when">${esc(yearSay(f.y))} · ${esc(f.city || '')}</div>${f.q ? `<blockquote>${esc(f.q)}<cite>The question before it</cite></blockquote>` : ''}`;
       else if (f.kind === 'end')

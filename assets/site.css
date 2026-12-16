@@ -26,7 +26,7 @@ p{margin:0 0 16px}
 .band{padding:clamp(56px,8vw,120px) max(var(--pad),env(safe-area-inset-right,0px)) clamp(56px,8vw,120px) max(var(--pad),env(safe-area-inset-left,0px))}
 .night{background:var(--night);color:var(--nightink)}
 .night .ref{color:var(--gold)}
-.night .muted{color:var(--nightmute)}
+.night .muted,.wall .muted{color:var(--nightmute)}
 .purple{background:var(--purple);color:var(--nightink)}
 .purple .ref{color:var(--gold)}
 .purple .muted{color:#cfc2ef}

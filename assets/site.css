@@ -337,7 +337,8 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .three h3{font:400 clamp(24px,2.2vw,30px)/1.1 var(--display);margin:0 0 10px}
 .three p{font-size:17px;line-height:1.55;margin:0}
 .three .win{margin-bottom:18px}
-@media(max-width:900px){.three{grid-template-columns:1fr}}
+.three.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.three,.three.two{grid-template-columns:1fr}}
 
 /* Sermon notes and Read */
 .facing2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}

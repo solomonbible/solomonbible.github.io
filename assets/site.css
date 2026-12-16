@@ -433,18 +433,18 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .plat .badge img{height:40px}
 .plat .st.soon{color:var(--mute);font-weight:500}
 .soon-note{font:400 15px var(--ui);color:var(--mute);margin:14px 0 0}
-.mac-dl{display:inline-flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:0 20px 0 14px;border-radius:12px;border:1.5px solid rgba(244,239,255,.55);color:var(--nightink);text-decoration:none;font:600 17px/1.15 var(--ui);transition:background .15s ease,border-color .15s ease}
-.mac-dl:hover{background:rgba(244,239,255,.08);border-color:var(--nightink)}
-.mac-dl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.mac-dl svg{width:26px;height:26px;flex:none}
-.mac-dl>span{display:flex;flex-direction:column}
-.mac-dl small{font:500 12px var(--ui);opacity:.75}
-.mac-dl.light{color:var(--ink);border-color:var(--rule);margin:6px 0 0 10px;height:54px;vertical-align:top}
-.mac-dl.light:hover{border-color:var(--ink);background:transparent}
-.mac-dl.small{height:40px;margin-top:12px;padding:0 14px 0 11px;border-radius:9px;font-size:15px;color:#fff;background:var(--purple);border-color:var(--purple)}
-.mac-dl.small:hover{background:#4c1d95;border-color:#4c1d95}
-.mac-dl.small svg{width:20px;height:20px}
-@media(max-width:520px){.mac-dl.light{margin-left:0}}
+.get-btn{display:inline-flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:0 20px 0 14px;border-radius:12px;border:1.5px solid rgba(244,239,255,.55);color:var(--nightink);text-decoration:none;font:600 17px/1.15 var(--ui);transition:background .15s ease,border-color .15s ease}
+.get-btn:hover{background:rgba(244,239,255,.08);border-color:var(--nightink)}
+.get-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.get-btn svg{width:26px;height:26px;flex:none}
+.get-btn>span{display:flex;flex-direction:column}
+.get-btn small{font:500 12px var(--ui);opacity:.75}
+.get-btn.light{color:var(--ink);border-color:var(--rule);margin:6px 0 0 10px;height:54px;vertical-align:top}
+.get-btn.light:hover{border-color:var(--ink);background:transparent}
+.get-btn.small{height:40px;margin-top:12px;padding:0 14px 0 11px;border-radius:9px;font-size:15px;color:#fff;background:var(--purple);border-color:var(--purple)}
+.get-btn.small:hover{background:#4c1d95;border-color:#4c1d95}
+.get-btn.small svg{width:20px;height:20px}
+@media(max-width:520px){.get-btn.light{margin-left:0}}
 .bibles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:34px}
 .bshelf{border:1px solid rgba(201,167,245,.28);border-radius:18px;padding:26px 28px 18px;background:rgba(255,255,255,.03)}
 .bshelf h3{margin:0 0 6px;font:400 26px/1.15 var(--display);color:var(--gold)}
@@ -454,3 +454,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .bshelf li b{flex:none;min-width:58px;font:700 15px var(--ui);letter-spacing:.04em;color:var(--nightink)}
 .bticks{margin-top:28px}
 @media(max-width:800px){.bibles{grid-template-columns:1fr}}
+@media(max-width:520px){.get-btn.small{height:auto;min-height:40px;padding-top:8px;padding-bottom:8px}}
+.gets{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+#close .gets .badge{margin-top:0}
+.gets .get-btn.light{margin:0}

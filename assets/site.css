@@ -127,6 +127,13 @@ p{margin:0 0 16px}
 @media(max-width:960px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
 @media(max-width:560px){.rooms{grid-template-columns:1fr}}
 
+/* the vine for a whole series, edge to edge */
+.series-wall{padding-block:0 clamp(56px,8vw,120px)}
+.series-wall .split{padding:0 var(--pad)}
+.vine-wall{margin:0;background:#f9f9f9;border-block:1px solid var(--rule);overflow-x:auto}
+.vine-wall img{display:block;width:100%;min-width:1100px;height:auto}
+.three.vine-points{margin-top:clamp(36px,4vw,56px);padding:0 var(--pad)}
+
 /* the wall of plates */
 .wall{background:var(--night);color:var(--nightink);padding-block:clamp(56px,8vw,110px);overflow:hidden}
 .wall .split{padding:0 var(--pad)}

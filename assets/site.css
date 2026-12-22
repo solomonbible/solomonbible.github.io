@@ -58,7 +58,7 @@ p{margin:0 0 16px}
 .hero h1 span{display:block}
 .hero .lede{font-size:clamp(19px,1.6vw,22px);max-width:31em;margin:0 0 30px;color:var(--nightink)}
 .genesis{font-family:var(--display);font-style:italic;font-size:clamp(19px,1.6vw,22px);line-height:1.35;color:var(--gold);max-width:30em;margin:0}
-.genesis .ref{font-style:normal;margin-left:6px}
+.genesis .ref{font-style:normal;margin-left:6px;color:var(--ribbon)}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:34px}
 .pill{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--ui);background:var(--nightink);color:#2a0f63;border-radius:999px;padding:13px 22px 13px 15px;text-decoration:none}
 .pill svg{width:22px;height:22px;flex:none}

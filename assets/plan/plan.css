@@ -1,0 +1,38 @@
+/* The chronological plan's year: find a day, open a month, print it all. */
+.cp-find{border:1px solid var(--rule);border-radius:20px;background:var(--soft);padding:20px clamp(16px,3.4vw,30px) 22px;margin:22px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center}
+.cp-find[hidden]{display:none}
+.cp-find label{font:600 16px/1.4 var(--ui)}
+.cp-find input{display:block;margin-top:6px;font:500 18px/1.3 var(--ui);min-height:48px;padding:8px 12px;border-radius:10px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in oklab,var(--ink) 40%,var(--bg))}
+.cp-find input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cp-find output b{display:block;font:400 clamp(24px,3vw,32px)/1.2 var(--display)}
+.cp-find output span{font:500 15px/1.5 var(--ui);color:var(--mute)}
+@media(max-width:560px){.cp-find{grid-template-columns:1fr}}
+.cp-month{border-top:1px solid var(--rule)}
+.cp-month:last-of-type{border-bottom:1px solid var(--rule)}
+.cp-month summary{cursor:pointer;padding:14px 2px;min-height:24px;font:600 18px/1.4 var(--ui)}
+.cp-month summary span{font-weight:400;color:var(--mute);margin-left:8px}
+.cp-month summary:focus-visible{outline:3px solid var(--accent);outline-offset:-2px;border-radius:6px}
+.doc .cp-month ol{list-style:none;margin:0 0 20px;padding:0;columns:2;column-gap:34px;font:16px/1.4 var(--ui)}
+.doc .cp-month li{margin:0;padding:6px 0;display:grid;grid-template-columns:2em 1fr;break-inside:avoid}
+.cp-month li b{font-weight:600;color:var(--accent)}
+.cp-month li.on{background:var(--soft);box-shadow:inset 3px 0 var(--accent);padding-left:10px}
+@media(max-width:560px){.doc .cp-month ol{columns:1}}
+.cp-print{font:600 16px/1.2 var(--ui);min-height:48px;padding:10px 20px;border-radius:999px;cursor:pointer;color:#fff;background:var(--purple);border:1px solid var(--purple);margin:18px 0 0}
+.cp-print[hidden]{display:none}
+.cp-title{display:none}
+@media print{
+  html.cp-paper{color-scheme:light}
+  html.cp-paper body>*:not(main),html.cp-paper main>*:not(.cp-year){display:none!important}
+  html.cp-paper .doc{max-width:none;margin:0;padding:0}
+  html.cp-paper .cp-year{color:#000}
+  html.cp-paper :is(.cp-print,.cp-year h2){display:none}
+  html.cp-paper .cp-title{display:block;font:600 15pt/1.2 var(--ui);margin:0 0 2mm}
+  html.cp-paper .cp-month{border:0;break-inside:avoid}
+  html.cp-paper .cp-month summary{padding:1.5mm 0 .5mm;font-size:10.5pt;list-style:none}
+  html.cp-paper .cp-month ol{columns:4;column-gap:4mm;font-size:7.3pt;line-height:1.22;margin:0 0 1mm}
+  html.cp-paper .cp-month li{padding:.35mm 0;grid-template-columns:8.6mm 1fr}
+  html.cp-paper .cp-month li b{white-space:nowrap}
+  html.cp-paper .cp-month li b{color:#000}
+  html.cp-paper .cp-month li b::before{content:"";display:inline-block;width:2.2mm;height:2.2mm;border:.25mm solid #000;margin-right:.8mm}
+  html.cp-paper .cp-month li.on{background:none;box-shadow:none;padding-left:0}
+}

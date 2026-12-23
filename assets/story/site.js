@@ -7,6 +7,9 @@
 (() => {
   const DATA = '/assets/story/data/';
   window.S = { user: { settings: { wsOff: true } }, ready: true };
+  // (the app says Tap on a touch screen and Click under a mouse)
+  const touch = matchMedia('(pointer: coarse)').matches;
+  window.TW = { touch, tap: touch ? 'tap' : 'click', Tap: touch ? 'Tap' : 'Click' };
   // (the night version asks for Solomon's people list for "Who was there"; the site doesn't carry it)
   window.getData = p => p === 'names/people.json' ? Promise.resolve(null) : fetch(DATA + p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   window.nmArtURL = f => DATA + 'names/art-color/' + encodeURIComponent(f);
@@ -14,7 +17,7 @@
   let loading = null, opener = null;
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   // story.js first: the night version builds on its WS
-  const load = () => loading || (loading = script('/assets/story/story.js?v=a1e11044').then(() => script('/assets/story/story-night.js?v=a1e11044')).catch(e => { loading = null; throw e; }));
+  const load = () => loading || (loading = script('/assets/story/story.js?v=5bb6477').then(() => script('/assets/story/story-night.js?v=5bb6477')).catch(e => { loading = null; throw e; }));
   const ON_SITE = { wsn: '#auto,[data-read],[data-enter],.refs{display:none!important}' };
 
   function fit() {

@@ -1,4 +1,4 @@
-/* Solomon a1e11044: The whole story, its data and way in. */
+/* Solomon 5bb6477: The whole story, its data and way in. */
 'use strict';
 const NT_FIRST = 61;
 const book66 = b => (b >= 1 && b <= 39 ? b : b >= NT_FIRST && b <= 87 ? b - 21 : 0);
@@ -439,7 +439,7 @@ const WS = { open: false };
   {
     const st = document.createElement('style');
     st.textContent =
-      '.md-ws{margin-left:6px}html.phone .md-ws b,.topbar.tb-fit1 .md-ws b,.topbar.tb-fit2 .md-ws b,.topbar.tb-fit3 .md-ws b,.topbar.tb-fit4 .md-ws b{display:none}html.phone .md-ws{padding:0 11px}';
+      '.md-ws{margin-left:6px}html.phone .md-ws .ws-w,.topbar.tb-fit1 .md-ws .ws-w,.topbar.tb-fit2 .md-ws .ws-w,.topbar.tb-fit3 .md-ws .ws-w,.topbar.tb-fit4 .md-ws .ws-w{display:none}html.phone .md-ws{padding:0 11px}';
     document.head.appendChild(st);
   }
   const ICON_SM =
@@ -448,10 +448,12 @@ const WS = { open: false };
     'story',
     'mdHomeBtn',
     home =>
-      function () {
+      function (opt) {
+        const h = home.apply(this, arguments);
+        if (opt && opt.story === false) return h;
         return (
-          home.apply(this, arguments) +
-          `<button class="md-home md-ws" type="button" data-wsopen title="The whole story: the Bible’s story and the nations beside it, from creation to new creation">${ICON_SM}<b>The whole story</b></button>`
+          h +
+          `<button class="md-home md-ws" type="button" data-wsopen title="The whole story: the Bible’s story and the nations beside it, from creation to new creation">${ICON_SM}<b>The <span class="ws-w">whole </span>story</b></button>`
         );
       },
   );

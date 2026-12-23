@@ -1,4 +1,4 @@
-/* Solomon a1e11044: The whole story, the night sky. */
+/* Solomon 5bb6477: The whole story, the night sky. */
 'use strict';
 
 (() => {
@@ -14,10 +14,12 @@
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
 .bd::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 25%,rgb(15 8 32/.55) 70%,rgb(15 8 32/.92) 100%),linear-gradient(to top,rgb(15 8 32/.85),transparent 38%)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));pointer-events:none;transition:opacity 1s}
-.brand{font:600 12.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-shadow:0 1px 8px #000}
+.hud{position:absolute;top:0;left:0;right:0;display:flow-root;padding:calc(env(safe-area-inset-top,0px) + 16px) max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));pointer-events:none;transition:opacity 1s}
+.hud::before{content:"";float:right;width:44px;height:44px;margin-left:8px}
+.brand{float:left;margin:0 10px 10px 0;font:600 12.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-shadow:0 1px 8px #000}
 .brand b{display:block;margin-top:4px;font:400 clamp(26px,2.8vw,34px)/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto;justify-content:flex-end}
+.ctl{float:right;max-width:100%;display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto;justify-content:flex-end}
+.ctl #close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(3vw,16px,env(safe-area-inset-right,0px))}
 .ctl button,.tourbar button,.panel button,.intro button{font:500 15px/1 var(--ui);color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .ctl button:hover,.tourbar button:hover{border-color:var(--accent)}
 .ctl .go{background:var(--purple);color:#fff;border-color:#8b5cf0;font-weight:600}
@@ -33,6 +35,8 @@
 .find .none{font:italic 15px var(--book);color:var(--muted);padding:10px 12px}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .title{position:absolute;left:max(4vw,16px,env(safe-area-inset-left,0px));bottom:calc(56px + env(safe-area-inset-bottom,0px));max-width:min(620px,calc(100% - 32px));pointer-events:none;transition:opacity .9s;text-shadow:0 2px 18px rgb(0 0 0/.9)}
+.title{isolation:isolate}
+.title:not(:empty)::before{content:"";position:absolute;z-index:-1;inset:-26px -28px -20px;border-radius:32px;background:rgb(15 8 32/.74);filter:blur(22px)}
 .title .era{font:600 13px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .title h2{margin:6px 0 6px;font:400 clamp(42px,6.2vw,84px)/.98 var(--display);letter-spacing:-.015em}
 .title .when{font:italic 400 18px var(--book);color:var(--muted)}
@@ -96,7 +100,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   <canvas id="cv"></canvas>
   <div class="hud" id="hud">
     <div class="brand">Solomon<b>The whole story</b></div>
-    <div class="ctl"><button class="go" id="journey" type="button">Begin the journey</button><button id="whole" type="button" class="hide-sm">See it all</button><button id="again" type="button" class="hide-sm">The opening</button><button class="auto hide-sm" id="auto" type="button" aria-pressed="true">Opening at start: on</button><button id="find" type="button" aria-label="Find a person, a king or an event" aria-expanded="false">Find</button><button class="sq" id="zout" type="button" aria-label="Zoom out">−</button><button class="sq" id="zin" type="button" aria-label="Zoom in">+</button><button class="sq" id="close" type="button" aria-label="Close the whole story">✕</button></div>
+    <div class="ctl"><button class="go" id="journey" type="button">Begin the journey</button><button id="whole" type="button" class="hide-sm">See it all</button><button id="again" type="button" class="hide-sm">The opening</button><button class="auto hide-sm" id="auto" type="button" aria-pressed="false">Opening at start: off</button><button id="find" type="button" aria-label="Find a person, a king or an event" aria-expanded="false">Find</button><button class="sq" id="zout" type="button" aria-label="Zoom out">−</button><button class="sq" id="zin" type="button" aria-label="Zoom in">+</button><button class="sq" id="close" type="button" aria-label="Close the whole story">✕</button></div>
   </div>
   <div class="find" id="findbox" hidden><input id="findq" type="search" placeholder="A person, a king, an event…" aria-label="Find in the whole story" autocomplete="off" spellcheck="false"><div class="fres" id="fres" role="listbox"></div></div>
   <div class="title" id="title"></div>
@@ -121,7 +125,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       [...D.lives, ...D.reigns, ...D.prophets].forEach(x => {
         for (const v of x) if (typeof v === 'string' && v.includes('@')) want.add(v);
       });
-      for (const k of want) if (P && P[k]) D.people[k] = [P[k].n, P[k].b || ''];
+      for (const k of want) if (P && P[k]) D.people[k] = [P[k].n, P[k].d || ''];
     } catch {}
     const N = { open: false, loop: false, back: null };
     const $ = id => root.getElementById(id),
@@ -2063,11 +2067,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
           wnear = WEV.filter(e => Math.abs(e.y - y) <= Math.max(10, (V.u1 - V.u0) / 30)).slice(0, 6);
 
         if (y > D1) {
-          pn.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><div class="in"><div class="when">Still to come</div><h3>What is to come</h3><p>No one knows the day or the hour. <i>“Watch therefore: for ye know not what hour your Lord doth come.”</i> Matthew 24:42</p><p class="hint">Tap a star, a river or a name to read about it.</p></div>`;
+          pn.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><div class="in"><div class="when">Still to come</div><h3>What is to come</h3><p>No one knows the day or the hour. <i>“Watch therefore: for ye know not what hour your Lord doth come.”</i> Matthew 24:42</p><p class="hint">${TW.Tap} a star, a river or a name to read about it.</p></div>`;
           cardShow(pn);
           return;
         }
-        pn.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><div class="in"><div class="when">The world in one year</div><h3>${esc(yearSay(y))}</h3><ul class="alive">${alive.map(s => `<li><span class="sw" style="color:${s.c};background:${s.c}"></span>${esc(rivAt(s, y).n)}</li>`).join('')}</ul>${near.length ? `<div class="when">Around then</div><ul class="alive">${near.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : ''}${wnear.length ? `<div class="when">In the world</div><ul class="alive">${wnear.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : ''}<p class="hint">Tap a star, a river or a name to read about it.</p></div>`;
+        pn.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><div class="in"><div class="when">The world in one year</div><h3>${esc(yearSay(y))}</h3><ul class="alive">${alive.map(s => `<li><span class="sw" style="color:${s.c};background:${s.c}"></span>${esc(rivAt(s, y).n)}</li>`).join('')}</ul>${near.length ? `<div class="when">Around then</div><ul class="alive">${near.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : ''}${wnear.length ? `<div class="when">In the world</div><ul class="alive">${wnear.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : ''}<p class="hint">${TW.Tap} a star, a river or a name to read about it.</p></div>`;
         cardShow(pn);
         return;
       }
@@ -2107,7 +2111,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       else if (o.kind === 'moment')
         h = `${o.src ? fig(o.src, o.cap || '') : ''}<div class="in"><div class="when">${esc(o.eb)}</div><h3>${esc(o.t)}</h3>${o.q ? `<p><i>“${esc(o.q[0])}”</i> ${esc(o.q[1])}</p>` : ''}<p class="say">${esc(o.say || '')}</p>${refBtns(o.more || [o.read])}</div>`;
       else if (o.kind === 'end')
-        h = `${o.art ? fig(o.art[0], `${o.art[1]} · Gustave Doré`) : ''}<div class="in"><div class="when">Still to come</div><h3>All things made new</h3><p><i>“And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying.”</i> Revelation 21:4</p><p>Christ will come again, and God will make a new heaven and a new earth, and dwell with his people for ever. The Bible’s last words are a prayer: <i>“Even so, come, Lord Jesus.”</i></p>${refBtns(['Revelation 21:1–5', 'Revelation 22:20–21', 'Matthew 24:36'])}</div>`;
+        h = `${o.art ? fig(o.art[0], `${o.art[1]} · Gustave Doré`) : ''}<div class="in"><div class="when">Still to come</div><h3>All things made new</h3><p><i>“And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying.”</i> Revelation 21:4</p><p>Christ will come again, and God will make a new heaven and a new earth, and dwell with his people for ever. The Bible’s last prayer: <i>“Even so, come, Lord Jesus.”</i></p>${refBtns(['Revelation 21:1–5', 'Revelation 22:20–21', 'Matthew 24:36'])}</div>`;
       else if (o.kind === 'river') {
         const r = rivAt(o.s, o.y);
         h = `<div class="in"><div class="when">${esc(r.yrs)}</div><h3><span class="sw" style="display:inline-block;color:${o.s.c};background:${o.s.c};margin-right:10px"></span>${esc(r.n)}</h3><p>${esc(r.say)}</p></div>`;
@@ -2580,21 +2584,29 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       if (e.target.closest && e.target.closest('[data-enter]')) close();
     });
     function setAuto() {
-      const on = !(S.user && S.user.settings && S.user.settings.wsOff);
+      const s = (S.user && S.user.settings) || {},
+        on = !!s.wsEvery && !s.wsOff;
       const b = $('auto');
       b.setAttribute('aria-pressed', String(on));
       b.textContent = `Opening at start: ${on ? 'on' : 'off'}`;
     }
     $('auto').onclick = () => {
       if (!S.user) return;
-      if (S.user.settings.wsOff) delete S.user.settings.wsOff;
-      else S.user.settings.wsOff = true;
+      const s = S.user.settings,
+        on = !(s.wsEvery && !s.wsOff);
+      if (on) {
+        s.wsEvery = true;
+        delete s.wsOff;
+      } else {
+        delete s.wsEvery;
+        s.wsOff = true;
+      }
       if (typeof save === 'function') save();
       setAuto();
       flash(
-        S.user.settings.wsOff
-          ? 'The opening won’t play when Solomon starts. The whole story is always here, beside Home.'
-          : 'The opening will play when Solomon starts.',
+        on
+          ? 'The opening will play each time Solomon starts.'
+          : 'The opening won’t play when Solomon starts. The whole story is always here, beside Home.',
       );
     };
     $('close').onclick = () => close();

@@ -1,0 +1,83 @@
+/* The dyslexia mode page: the passage to try the mode on, and the same look for the whole page. The colors, spacing and
+   line guide are the app's own. Lexend and OpenDyslexic are SIL Open Font License (OFL-Lexend.txt, OFL-OpenDyslexic.txt). */
+@font-face{font-family:Lexend;src:url(lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(opendyslexic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(opendyslexic-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* each page color: the page, a deeper shade for the darker steps, the letters, the quieter letters, the lines */
+[data-tint=cream]{--t-bg:light-dark(#fbf6ea,#17140f);--t-deep:light-dark(#8a6a3e,#000);--t-lite:light-dark(#fff,#514b3f);--t-ink:light-dark(#1f1c17,#eee7d8);--t-mute:light-dark(#5c564b,#cdc7d9);--t-rule:light-dark(#e3d8bf,#3e3729);--t-soft:light-dark(#f0e8d4,#2a251c)}
+[data-tint=blue]{--t-bg:light-dark(#eef4fb,#0f141b);--t-deep:light-dark(#24608f,#000);--t-lite:light-dark(#fff,#445364);--t-ink:light-dark(#18202a,#e4ebf3);--t-mute:light-dark(#525a64,#cdc7d9);--t-rule:light-dark(#cbd8e9,#304052);--t-soft:light-dark(#e0e9f5,#1e2733)}
+[data-tint=green]{--t-bg:light-dark(#eff6ec,#10160f);--t-deep:light-dark(#2f6b3a,#000);--t-lite:light-dark(#fff,#455643);--t-ink:light-dark(#1a2118,#e4eee1);--t-mute:light-dark(#535d4f,#cdc7d9);--t-rule:light-dark(#cadcc3,#31432f);--t-soft:light-dark(#e0ecdb,#1f2a1e)}
+[data-tint=peach]{--t-bg:light-dark(#fdf0e8,#1a120f);--t-deep:light-dark(#8b5a2b,#000);--t-lite:light-dark(#fff,#58483f);--t-ink:light-dark(#241a16,#f2e7e0);--t-mute:light-dark(#61534c,#cdc7d9);--t-rule:light-dark(#e8cfc0,#46342b);--t-soft:light-dark(#f5e0d3,#2d211c)}
+[data-shade="-2"]{--t-to:var(--t-lite);--t-amt:60%}
+[data-shade="-1"]{--t-to:var(--t-lite);--t-amt:30%}
+[data-shade="0"]{--t-to:var(--t-lite);--t-amt:0%}
+[data-shade="1"]{--t-to:var(--t-deep);--t-amt:12%}
+[data-shade="2"]{--t-to:var(--t-deep);--t-amt:24%}
+.dy-on:not([data-tint=none]){
+  --bg:color-mix(in oklab,var(--t-bg),var(--t-to) var(--t-amt));--soft:color-mix(in oklab,var(--t-soft),var(--t-to) var(--t-amt));
+  --rule:color-mix(in oklab,var(--t-rule),var(--t-to) var(--t-amt));--ink:var(--t-ink);--mute:var(--t-mute)}
+.dy-on:is([data-shade="1"],[data-shade="2"]):not([data-tint=none]){--mute:color-mix(in oklab,var(--t-mute),var(--t-ink) 50%)}
+
+/* the letters and the room around them */
+.dy-on{--ui:Lexend,system-ui,sans-serif;--display:Lexend,system-ui,sans-serif;--read:Lexend,system-ui,sans-serif;--ls:.035em;--ws:.14em}
+.dy-on[data-letters=open]{--read:OpenDyslexic,Lexend,system-ui,sans-serif;--ls:.02em;--ws:.05em}
+.dy-on{--book:var(--read);letter-spacing:var(--ls);word-spacing:var(--ws)}
+html.dy-on body{font-family:var(--read)}
+html.dy-on :is(h1,h2,.brand){letter-spacing:.01em;font-weight:600;text-wrap:wrap}
+html.dy-on .doc h2{font-size:clamp(24px,2.4vw,29px);line-height:1.35}
+html.dy-on .page-head h1{font-size:clamp(34px,4.2vw,54px);line-height:1.2}
+html.dy-on :is(p,li,dd){line-height:1.8}
+html.dy-on .doc p{margin-bottom:1.2em}
+html.dy-on .doc a:not(.badge,.get-btn){text-decoration:none;font-weight:600;color:var(--accent)}
+html.dy-on .doc{max-width:800px}
+
+/* the tool */
+.dyt{border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--bg);color:var(--ink);margin:22px 0 12px;box-shadow:0 18px 46px -26px rgba(40,10,100,.4)}
+.dyt-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;padding:20px 24px 22px;border-bottom:1px solid var(--rule);font:500 15px/1.4 var(--ui);background:var(--soft)}
+.dyt-set[hidden],.dyt [hidden]{display:none}
+.dyt-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:18px;font-weight:600}
+.dyt fieldset{border:0;margin:0;padding:0}
+.dyt legend{padding:0;margin:0 0 8px;font-weight:600}
+.dyt-row{display:flex;flex-wrap:wrap;gap:8px}
+.dyt button{font:500 15px/1.2 var(--ui);letter-spacing:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in oklab,var(--ink) 45%,var(--bg));border-radius:999px;min-height:44px;padding:8px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dyt button:hover{border-color:var(--accent)}
+.dyt button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.dyt button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dyt button i{width:20px;height:20px;border-radius:50%;border:1px solid color-mix(in oklab,var(--ink) 40%,transparent);background:#fff;flex:none}
+[data-k=tint] i[data-tint=cream]{background:#f6eedb!important}[data-k=tint] i[data-tint=blue]{background:#dfeaf7!important}[data-k=tint] i[data-tint=green]{background:#deedd8!important}[data-k=tint] i[data-tint=peach]{background:#f7ddcf!important}
+.dyt .dyt-shade{width:44px;padding:0;justify-content:center}
+.dyt .dyt-shade i{width:24px;height:24px;background:color-mix(in oklab,var(--t-bg),var(--t-to) var(--t-amt))!important}
+.dyt .dyt-f-open{font-family:OpenDyslexic,var(--ui);letter-spacing:0;word-spacing:0}
+.dyt .dyt-sw{border:0;background:none;padding:0;min-height:44px;box-shadow:none}
+.dyt .dyt-sw i{width:58px;height:34px;border:0;border-radius:99px;background:color-mix(in oklab,var(--ink) 50%,var(--bg));position:relative;transition:background .15s}
+.dyt .dyt-sw i::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.dyt .dyt-sw[aria-checked=true] i{background:#6a2bd0}
+.dyt .dyt-sw[aria-checked=true] i::after{transform:translateX(24px)}
+.dyt-page{padding:26px clamp(20px,5vw,52px) 30px;font:19px/1.55 var(--book)}
+.dyt-page p{margin:0 0 .9em;max-width:34em}
+.dyt.dy-on .dyt-page p{line-height:1.9;margin-bottom:1.2em}
+.dyt-page h3{font:600 17px/1.4 var(--ui);margin:0 0 12px}
+.dyt-page sup{font:600 .62em/1 var(--ui);color:var(--mute);margin-right:.35em;vertical-align:.5em}
+.dyt-page .from{font:400 14px/1.5 var(--ui);color:var(--mute);margin:0}
+.dyt.dy-on .dyt-page .from{line-height:1.6}
+.dyt-all{margin:0 0 8px}
+.dyt-all button{font:600 16px/1.3 var(--ui);letter-spacing:inherit;color:var(--accent);background:none;border:2px solid var(--accent);border-radius:999px;min-height:48px;padding:10px 20px;cursor:pointer}
+.dyt-all button:hover{background:var(--soft)}
+.dyt-all button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.dyt-set{grid-template-columns:1fr;padding:16px 18px 20px}}
+@media(prefers-reduced-motion:reduce){.dyt .dyt-sw i,.dyt .dyt-sw i::after{transition:none}}
+
+/* the line guide: a band on the line, or everything but the line faded. It never catches a tap. */
+.dy-guide{position:fixed;overflow:hidden;pointer-events:none;z-index:4}
+.dy-guide i{position:absolute;border-radius:6px}
+.dy-guide[data-mode=band]{mix-blend-mode:multiply}
+.dy-guide[data-mode=band] i{background:rgba(106,43,208,.13);box-shadow:inset 0 -2px 0 rgba(106,43,208,.38)}
+.dy-guide[data-mode=fade] i{box-shadow:0 0 0 200vmax color-mix(in oklab,var(--bg) 66%,transparent)}
+@media(prefers-color-scheme:dark){.dy-guide[data-mode=band]{mix-blend-mode:screen}.dy-guide[data-mode=band] i{background:rgba(150,95,240,.3);box-shadow:inset 0 -2px 0 rgba(201,167,245,.5)}}
+
+/* the iPhone, three ways */
+.doc .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.doc .phones figure{margin:0}
+.doc .phones img{border:1px solid var(--rule);border-radius:14px}
+@media(max-width:560px){.doc .phones{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.doc .phones figure{scroll-snap-align:start}}

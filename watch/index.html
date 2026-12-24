@@ -70,6 +70,7 @@ function failed() {
 }
 function play() {
   const at = document.createElement('div');
+  let hushed = false;
   stage.replaceChildren(at);
   const player = new YT.Player(at, {
     host: 'https://www.youtube-nocookie.com',
@@ -79,6 +80,12 @@ function play() {
     playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
     events: {
       onReady: () => tell('ready'),
+      // The videos have their words in the picture, so YouTube's own captions start off; its CC button still brings them.
+      onApiChange: () => {
+        if (hushed || !player.getOptions().includes('captions')) return;
+        hushed = true;
+        player.unloadModule('captions');
+      },
       onError: failed,
       onStateChange: e => {
         if (e.data !== YT.PlayerState.ENDED) return;

@@ -84,7 +84,7 @@ function play() {
       onApiChange: () => {
         if (hushed || !player.getOptions().includes('captions')) return;
         hushed = true;
-        player.unloadModule('captions');
+        player.setOption('captions', 'track', {});
       },
       onError: failed,
       onStateChange: e => {

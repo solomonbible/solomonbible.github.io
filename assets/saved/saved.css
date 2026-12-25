@@ -1,0 +1,24 @@
+/* out of the dark and into the light: the page starts at night, the sun comes up at Jesus, and the rest is day */
+.page-head.dark{padding-bottom:clamp(20px,3vw,40px)}
+.page-head.dark .glow{background:none}
+.page-head.dark .wrap,.saved .dark>div{position:relative}
+.saved{padding-top:0}
+.saved p{font-size:clamp(20px,1.7vw,22px);line-height:1.66;margin:0 0 1.1em;text-wrap:pretty}
+.saved h2,.saved h2:first-child{font-size:clamp(36px,5vw,60px);line-height:1.04;margin:clamp(64px,8vw,104px) 0 24px}
+.saved .dark h2:first-child{margin-top:clamp(28px,4vw,52px)}
+.saved .dark{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin:0 0 0 calc(50% - 50vw);padding:0 var(--pad) clamp(170px,22vw,300px);color:var(--nightink);background:radial-gradient(90% 460px at 50% 100%,rgba(255,226,150,.95),rgba(242,190,96,.55) 26%,rgba(150,84,120,.34) 52%,transparent 78%),var(--night)}
+.saved .dark::before{content:"";position:absolute;inset:auto 0 0;height:min(1500px,60%);z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 270deg at 50% 100%,rgba(242,213,138,.15) 0 2.2deg,transparent 2.2deg 7deg);-webkit-mask:radial-gradient(80% 90% at 50% 100%,#000,transparent 88%);mask:radial-gradient(80% 90% at 50% 100%,#000,transparent 88%)}
+.saved .dark>div{max-width:760px;margin:0 auto}
+.saved ul{list-style:none;margin:28px 0 30px;padding:0;border-bottom:1px solid var(--line)}
+.saved li{padding:20px 0;border-top:1px solid var(--line);font-size:clamp(22px,2.1vw,27px);line-height:1.4;text-wrap:pretty}
+.saved{--line:var(--rule);--ref:var(--accent)}
+.saved .dark{--line:rgba(242,213,138,.32);--ref:var(--gold)}
+.saved cite{font:500 15px/1.4 var(--ui);color:var(--ref);white-space:nowrap}
+.saved li cite{margin-left:6px}
+.saved blockquote{margin:clamp(36px,5vw,60px) -6%;padding:0;border:0;text-align:center}
+.saved blockquote p{font:400 clamp(38px,6vw,72px)/1.06 var(--display);letter-spacing:-.015em;color:var(--ref);text-wrap:balance;margin:0 0 18px}
+.saved .ask-self{border:0;margin:6px 0 26px}
+.saved .ask-self li{position:relative;border:0;padding:7px 0 7px 30px;font-size:clamp(20px,1.7vw,22px)}
+.saved .ask-self li::before{content:"";position:absolute;left:4px;top:.95em;width:9px;height:9px;border-radius:50%;background:var(--ref)}
+.saved .back{margin-top:clamp(48px,6vw,72px);padding-top:26px;border-top:1px solid var(--line);font-size:18px}
+@media(max-width:999px){.saved blockquote{margin-inline:0}}

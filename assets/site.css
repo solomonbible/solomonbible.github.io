@@ -47,6 +47,9 @@ p{margin:0 0 16px}
 .mast nav a{text-decoration:none;opacity:.82;padding:10px 0}
 .mast nav a:hover,.mast nav a[aria-current]{opacity:1;text-decoration:underline}
 @media(max-width:400px){.mast nav{column-gap:14px}}
+@media(min-width:600px) and (max-width:679px){.hero .mast nav{column-gap:16px}}
+/* the home page's menu stays on one line, over the picture when the words' column is narrow */
+@media(min-width:900px){.hero .mast{flex-wrap:nowrap;width:max-content;min-width:100%}.hero .mast nav{flex-wrap:nowrap}}
 
 /* the frontispiece: Genesis 1:3 */
 .hero{position:relative;background:var(--night);color:var(--nightink);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;isolation:isolate}

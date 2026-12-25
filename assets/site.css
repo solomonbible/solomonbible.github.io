@@ -164,10 +164,21 @@ p{margin:0 0 16px}
 .mailto:hover{border-bottom-width:3px}
 .dated{font:400 15px var(--ui);color:var(--mute);border-top:1px solid var(--rule);padding-top:18px;margin-top:44px}
 
-footer{border-top:1px solid var(--rule);padding:34px var(--pad) 44px;font:400 14px/1.6 var(--ui);color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
-footer p{margin:0 0 6px;max-width:70ch}
-footer nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+footer{border-top:1px solid var(--rule);padding:44px var(--pad) 44px;font:400 14px/1.6 var(--ui);color:var(--mute)}
+footer p{margin:0 0 6px;max-width:78ch}
+.foot-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px;padding-bottom:30px}
+.foot-nav p{font:600 15px/1.4 var(--ui);color:var(--ink);margin:0 0 8px}
+.foot-nav ul{list-style:none;margin:0;padding:0}
+.foot-nav a{display:inline-block;padding:5px 0;font-size:15px;line-height:1.4;color:inherit;text-decoration:none}
+.foot-nav a:hover,.foot-nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.foot-nav [aria-current]{color:var(--ink);font-weight:600}
+.foot-end{display:flex;justify-content:space-between;align-items:flex-start;gap:18px 48px;padding-top:26px;border-top:1px solid var(--rule)}
+.foot-end:first-child{border-top:0;padding-top:0}
+.foot-soc{display:flex;gap:4px;flex:none;margin:-8px -10px 0 0}
+.foot-soc a{display:grid;place-items:center;width:44px;height:44px;color:var(--mute);border-radius:10px}
+.foot-soc a:hover{color:var(--ink)}
+.foot-soc svg{width:24px;height:24px}
+@media(max-width:760px){.foot-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-nav a{padding:8px 0}.foot-end{flex-direction:column}.foot-soc{margin:0 0 0 -10px;order:-1}}
 .never li b{font-weight:400;color:var(--gold)}
 
 /* the whole story: Solomon's own scroll, opened over the page (assets/story/site.js) */
@@ -416,10 +427,6 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .doc th,.doc td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
 .doc thead th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .doc tbody th{font-weight:600;white-space:nowrap}
-.doc .more{margin-top:44px;padding-top:24px;border-top:1px solid var(--rule);font:15px/1.5 var(--ui)}
-.doc .more p{margin:0 0 8px;font-weight:600}
-.doc .more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 18px}
-.doc .more li{margin:0}
 .plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin:20px 0}
 .doc .plates figure{margin:0}
 .doc .plates img{aspect-ratio:4/5;object-fit:cover;border-radius:6px}

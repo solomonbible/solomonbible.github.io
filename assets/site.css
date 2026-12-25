@@ -46,6 +46,7 @@ p{margin:0 0 16px}
 .mast nav{display:flex;gap:4px 24px;flex-wrap:wrap}
 .mast nav a{text-decoration:none;opacity:.82;padding:10px 0}
 .mast nav a:hover,.mast nav a[aria-current]{opacity:1;text-decoration:underline}
+@media(max-width:400px){.mast nav{column-gap:14px}}
 
 /* the frontispiece: Genesis 1:3 */
 .hero{position:relative;background:var(--night);color:var(--nightink);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;isolation:isolate}

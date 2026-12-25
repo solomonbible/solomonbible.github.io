@@ -365,7 +365,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .tablet img,.phone img{border-radius:14px;width:100%}
 .phone{border-radius:34px;padding:9px;background:#0d0a14;box-shadow:0 0 0 2px #3a3248,0 40px 80px -30px rgba(30,10,70,.6)}
 .phone img{border-radius:26px}
-.plat{list-style:none;margin:clamp(30px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.plat{list-style:none;margin:clamp(30px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .plat li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px;line-height:1.5;color:var(--mute)}
 .plat b{display:flex;align-items:center;gap:8px;font:600 18px var(--ui);color:var(--ink);margin-bottom:4px}
 .plat svg{width:20px;height:20px}

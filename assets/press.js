@@ -5,6 +5,7 @@
   const BUTTONS = [
     ['appstore', 'https://apps.apple.com/'],
     ['microsoft', 'https://apps.microsoft.com/'],
+    ['android', 'https://github.com/solomonbible/solomonbible.github.io/releases/download/android/'],
     ['mac', 'https://github.com/solomonbible/solomonbible.github.io/releases/'],
   ];
   const last = {};

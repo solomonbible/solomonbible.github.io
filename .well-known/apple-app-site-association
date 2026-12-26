@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["R64S8348NL.com.solomonstudy.Solomon"],
+        "components": [{ "/": "/open/*", "comment": "a study someone sent" }]
+      }
+    ]
+  }
+}

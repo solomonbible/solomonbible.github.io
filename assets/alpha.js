@@ -1,19 +1,17 @@
 'use strict';
 /* solomonbible.com/alpha/: a tester's code opens Solomon's alpha downloads, here in their own browser. /alpha-mac/ and /alpha-windows/ each hold a build scrambled with its own key, in 32 MiB pieces, and
-   release.json, that key locked once for each tester's code; /alpha-mac/esv/ holds Crossway's ESV the same way, and /alpha-mac/guide/ the user guide (its pictures show the ESV). The code
+   release.json, that key locked once for each tester's code; /alpha-mac/guide/ holds the user guide the same way (its pictures show the ESV). The code
    (PBKDF2-SHA-256, 600,000 rounds) unlocks the key; each piece is fetched, unscrambled (AES-256-GCM, which also proves it came
    through whole) and the file is saved. The code is never sent anywhere: when a code opens the page, and when a download
    finishes, the download counter is told which, with a stand-in for the code (see tell below).
 
-   The page is three steps:
-     1 Get the ESV Bible: it goes into the Downloads. On an iPad or iPhone, Solomon's own Get the ESV card, "Downloaded it in
-       Safari already? Choose the file", copies it into Solomon's books (step 3). Solomon for Mac and Windows has it inside too.
-     2 Get Solomon: iPad or iPhone (the App Store), Mac or Windows PC, the one this is picked first.
-     3 Open Solomon: the last taps for what was picked in 2.
+   The page is two steps:
+     1 Get Solomon: iPad or iPhone (the App Store), Mac or Windows PC, the one this is picked first.
+     2 Open Solomon: the last taps for what was picked in 1.
    Gold marks the step to do now; a step done turns purple with a check. */
 (() => {
-  const SALT = 'solomonbible.com/alpha', ITER = 600000, OSES = ['mac', 'windows', 'esv', 'guide'];
-  const AT = { mac: '/alpha-mac/', windows: '/alpha-windows/', esv: '/alpha-mac/esv/', guide: '/alpha-mac/guide/' };
+  const SALT = 'solomonbible.com/alpha', ITER = 600000, OSES = ['mac', 'windows', 'guide'];
+  const AT = { mac: '/alpha-mac/', windows: '/alpha-windows/', guide: '/alpha-mac/guide/' };
   const STORE = 'https://apps.apple.com/app/id6842755134';   // the App Store's Solomon, free, for iPad and iPhone
   const MAIL = 'support@solomonbible.com', PAGE = 'solomonbible.com/alpha';
   const $ = id => document.getElementById(id);
@@ -25,7 +23,7 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const subtle = window.crypto && crypto.subtle;
   const form = $('ask'), input = $('code'), note = $('code-note'), openBtn = form.querySelector('button');
-  const path = $('path'), esvBtn = $('esv-go'), devs = $('devs'), panel = $('dev-panel'), last = $('open-steps');
+  const path = $('path'), devs = $('devs'), panel = $('dev-panel'), last = $('open-steps');
   const say = (text, how) => { note.textContent = text; note.classList.toggle('bad', how === 'bad'); note.classList.toggle('ok', how === 'ok'); };
 
   // where the visitor is: 'ipad', 'phone', 'mac', 'windows', 'android' or '' (another computer)
@@ -35,7 +33,7 @@
   const DEV = here === 'phone' ? 'iPhone' : 'iPad';
   const kindHere = onIOS ? 'ios' : here === 'mac' || here === 'windows' ? here : '';
 
-  const st = { open: null, dev: kindHere, esv: false, sol: false, fp: '' };   // open: {mac, windows, esv} the code unlocked
+  const st = { open: null, dev: kindHere, sol: false, fp: '' };   // open: {mac, windows, guide} the code unlocked
 
   // ---- the download counter: which code opened the page and finished which download, and nothing else. The code itself
   // is never sent: only 16 hex of SHA-256 over its unlocked key, as slow to guess back as the lock -------------------------
@@ -101,32 +99,29 @@
     } finally { openBtn.disabled = false; form.removeAttribute('aria-busy'); }
   });
 
-  // ---- the three steps ------------------------------------------------------------------------------------------------
+  // ---- the two steps --------------------------------------------------------------------------------------------------
   function opened(open) {
     const first = !st.open;
     st.open = open;
     path.classList.remove('locked');
     if (first) path.classList.add('lit');
     devs.disabled = false;
-    esvBtn.disabled = !open.esv;
     $('guide').hidden = !open.guide;
-    if (!open.esv) setState($('st1'), `The ESV isn’t up yet. Write to ${MAIL} and we’ll send it.`);
     if (here === 'android') { const w = $('ap-where'); w.hidden = false; w.textContent = `Solomon isn’t on Android phones yet. On a Mac, a Windows PC, an iPad or an iPhone, open ${PAGE} and type your code there.`; }
     draw();
     const top = $('st1').getBoundingClientRect().top + scrollY - 24;
     scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => (esvBtn.disabled ? devs.querySelector('input') : esvBtn).focus({ preventScroll: true }), 500);
+    setTimeout(() => (devs.querySelector('input:checked') || devs.querySelector('input')).focus({ preventScroll: true }), 500);
   }
 
-  // which step is the one to do now; the device picked; step 2's panel and step 3's taps
+  // which step is the one to do now; the device picked; step 1's panel and step 2's taps
   function draw() {
-    const cur = !st.open ? 0 : !st.esv && st.open.esv ? 1 : !st.sol ? 2 : 3;
-    [1, 2, 3].forEach(n => {
+    const cur = !st.open ? 0 : !st.sol ? 1 : 2;
+    [1, 2].forEach(n => {
       const li = $('st' + n);
       li.classList.toggle('cur', n === cur);
-      li.classList.toggle('done', (n === 1 && st.esv) || (n === 2 && st.sol));
+      li.classList.toggle('done', n === 1 && st.sol);
     });
-    esvBtn.className = 'ap-btn ' + (cur === 1 || !st.open ? 'gold' : 'quiet');
     for (const lab of devs.querySelectorAll('.ap-dev')) {
       const v = lab.querySelector('input').value;
       lab.classList.toggle('here', v === kindHere);
@@ -142,14 +137,14 @@
     const key = `${st.dev}|${!!st.open}`;
     if (key === panelFor) {   // (the same panel: only its button's colour follows the step; a download keeps going)
       const b = panel.querySelector('.ap-btn');
-      if (b) { b.classList.toggle('gold', cur === 2); b.classList.toggle('quiet', cur > 2); }
+      if (b) { b.classList.toggle('gold', cur === 1); b.classList.toggle('quiet', cur > 1); }
       return;
     }
     panelFor = key; panel.textContent = '';
     if (!st.open || !st.dev) return;
-    const d = st.dev, gold = cur === 2 ? ' gold' : '';
+    const d = st.dev, gold = cur === 1 ? ' gold' : '';
     if (d === 'ios') {
-      if (!onIOS) { panel.innerHTML = `<p class="ap-elsewhere">Do all three steps <b>on the iPad or iPhone itself</b>: open <b>${PAGE}</b> there in Safari and type your code. The ESV has to go into that iPad’s or iPhone’s own Downloads.</p>`; return; }
+      if (!onIOS) { panel.innerHTML = `<p class="ap-elsewhere">Solomon for the iPad or iPhone is downloaded <b>on the iPad or iPhone itself</b>: open <b>${PAGE}</b> there in Safari and type your code.</p>`; return; }
       panel.innerHTML = `<div class="ap-do"><a class="ap-btn${gold}" href="${STORE}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Get Solomon on the App Store</a></div>
         <p class="ap-meta">Free · No code needed · Tap Get, and Solomon goes on your Home Screen. The App Store keeps it up to date.</p>`;
       panel.querySelector('a').addEventListener('click', () => { st.sol = true; setTimeout(draw, 300); });
@@ -174,14 +169,12 @@
   }
 
   function drawLast() {
-    const d = st.dev, esvName = st.open && st.open.esv ? st.open.esv.file.name.replace(/\.epub$/i, '') : 'esv_classic_reference_bible_5';
+    const d = st.dev;
     const o = st.open && st.open[d], f = o && o.file;
     const upd = o && o.upd ? ['That’s the only download. Solomon keeps itself up to date: when a new version is ready, it tells you, and it goes in by itself the next time you close Solomon.'] : [];
     const steps = d === 'ios' ? [
       `Open Solomon on your ${onIOS ? DEV : 'iPad or iPhone'}.`,
-      'Find <b>Get the ESV (free)</b>: on Home, tap <b>Show me how</b>. (The first time Solomon opens, it’s one of the first steps.)',
-      'At the bottom of it, by “Downloaded it in Safari already?”, tap <b>Choose the file</b>.',
-      `Tap <code>${esc(esvName)}</code> (in Recents or Downloads). Solomon puts it in its books by itself, and the ESV becomes your main Bible.`]
+      'To read the ESV, choose it in <b>Settings › Your Bible</b>. Each chapter comes from Crossway as you open it, so it needs the internet.']
       : d === 'mac' ? [
       `Open your Downloads folder and double-click <b>${esc(f ? f.name : 'Solomon for Mac.zip')}</b>, if Safari hasn’t opened it already.`,
       'Drag Solomon into your Applications folder, then open it from there.',
@@ -190,12 +183,11 @@
       `Open <b>${esc(f ? f.name : 'Solomon Setup')}</b> from your downloads.`,
       'If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. (Solomon isn’t signed yet: that costs money, so it waits until Solomon is finished.)',
       'Solomon puts itself on your Desktop and in the Start menu, and opens, with the ESV inside as your main Bible.', ...upd]
-      : ['Pick what you’ll use it on in step 2, and the last few taps show here.'];
+      : ['Pick what you’ll use it on in step 1, and the last few taps show here.'];
     last.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
   }
 
   devs.addEventListener('change', e => { if (e.target.name === 'dev') { st.dev = e.target.value; draw(); } });
-  esvBtn.addEventListener('click', () => st.open && st.open.esv && download(st.open.esv, $('st1'), () => { st.esv = true; draw(); }));
   $('guide-go').addEventListener('click', () => st.open && st.open.guide && download(st.open.guide, $('guide'), () => {}));
   const setState = (root, text, ok) => { const s = root.querySelector('.ap-state'); if (s) { s.textContent = text; s.classList.toggle('ok', !!ok); } };
 
@@ -246,7 +238,7 @@
       setState(root, 'Saving…');
       const url = URL.createObjectURL(new Blob(parts, { type: f.type || 'application/octet-stream' }));
       const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-      setState(root, f.os === 'esv' ? '✓ It’s in your Downloads. Now step 2.' : f.os === 'guide' ? '✓ It’s in your Downloads.' : `✓ “${f.name}” is in your Downloads. Now step 3.`, true);
+      setState(root, f.os === 'guide' ? '✓ It’s in your Downloads.' : `✓ “${f.name}” is in your Downloads. Now step 2.`, true);
       if (f.os !== 'guide') tell(f.os);
       bar.hidden = true;
       again.hidden = false; again.textContent = 'Nothing saved? ';

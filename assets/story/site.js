@@ -12,7 +12,7 @@
   window.TW = { touch, tap: touch ? 'tap' : 'click', Tap: touch ? 'Tap' : 'Click' };
   // (the night version asks for Solomon's people list for "Who was there"; the site doesn't carry it)
   window.getData = p => p === 'names/people.json' ? Promise.resolve(null) : fetch(DATA + p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
-  window.nmArtURL = f => DATA + 'names/art-color/' + encodeURIComponent(f);
+  window.nmArtURL = f => DATA + 'names/art-color/' + encodeURIComponent(f) + '?v=2';
 
   let loading = null, opener = null;
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });

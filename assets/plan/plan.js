@@ -14,7 +14,7 @@
     else {
       li.classList.add('on');
       if (open) months[m - 1].open = true;
-      b.textContent = li.lastElementChild.textContent;
+      b.append(...li.lastElementChild.cloneNode(true).childNodes);
       s.textContent = new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     }
     out.append(b, s);

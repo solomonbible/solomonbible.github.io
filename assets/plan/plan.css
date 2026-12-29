@@ -36,3 +36,25 @@
   html.cp-paper .cp-month li b::before{content:"";display:inline-block;width:2.2mm;height:2.2mm;border:.25mm solid #000;margin-right:.8mm}
   html.cp-paper .cp-month li.on{background:none;box-shadow:none;padding-left:0}
 }
+/* M'Cheyne's year: each day has the family's readings and your own. */
+.doc .mc .cp-month ol{columns:1}
+.doc .mc .cp-month li{border-top:1px solid var(--rule)}
+.doc .mc .cp-month li>span,.doc .mc .mc-h{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.doc .mc .mc-h{margin:0;padding:0 0 6px 2em;font:600 14px/1.4 var(--ui);color:var(--mute)}
+.mc-key{display:none}
+.mc+p{margin-top:18px}
+.cp-find output b>span{display:block;font:inherit;color:inherit}
+.cp-find output b>span::before{display:block;font:500 14px/1.6 var(--ui);color:var(--mute);content:"Family"}
+.cp-find output b>span+span{margin-top:8px}
+.cp-find output b>span+span::before{content:"On your own"}
+@media print{
+  html.cp-paper .mc .mc-h{display:none}
+  html.cp-paper .doc .mc .cp-month ol{columns:2;font-size:8.4pt;line-height:1.22}
+  html.cp-paper .mc .mc-key{display:block;font:9pt/1.3 var(--ui);margin:0}
+  html.cp-paper .mc .note{font-size:7.6pt;line-height:1.3;margin:2mm 0 0}
+  html.cp-paper .doc .mc .cp-month li{padding:.38mm 0}
+  html.cp-paper .mc .cp-month:nth-of-type(3n+1):not(:first-of-type){break-before:page}
+  html.cp-paper .doc .mc .cp-month li{border:0}
+  html.cp-paper .doc .mc .cp-month li>span{display:block}
+  html.cp-paper .doc .mc .cp-month li>span>span+span::before{content:"| "}
+}
